@@ -1,4 +1,4 @@
-# Configuration
+# Local Configuration
 
 In this section, we will explore how to configure the app settings in two ways: programmatically
 through the constructor or via a JSON file. The configuration section provides a comprehensive
