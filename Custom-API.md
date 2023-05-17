@@ -331,7 +331,7 @@ Allows to access the original loaded app config.
 Instead of using this directly, try to use their respective getters in the controller directly, as
 this can contain stale values!
 
-To learn more about configuration loading, head over to [Configuration](wiki/Configuration).
+To learn more about configuration loading, head over to [Configuration](Configuration).
 
 ### customStartupProperties (get/update)
 
