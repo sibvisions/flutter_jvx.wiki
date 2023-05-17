@@ -253,3 +253,87 @@ Dispose your subscription in your `State.dispose()` method.
 ```dart
 IUiService().disposeDataSubscription(pSubscriber: this);
 ```
+
+# Services
+
+Services are classes that provide various "business logic" methods that are used internally by the
+framework but also accessible for custom app developers.
+
+Every service is accessible by using the constructor of their interface, this retrieves the
+singleton instance of the particular service.
+
+E.g.:
+
+```dart
+IUiService();
+```
+
+## ConfigController
+
+Allows to read, update and listen to user settings and manages the file manager.
+
+The config controller usually loads all properties of the currently running app, if
+any, therefore, there is no need to request properties for specific apps.<br>
+However, if you really want to access properties of a specific saved app use `App.getApp`.
+
+### User settings
+
+Every property getter will return a `ValueListenable`, this can be used to listen for updates, however
+if you only need a one-time value, you can use `.value` on the Listenable.
+
+And all property setters are async as the underlying persistence-platform is async.
+
+### Global properties
+
+E.g.: Current theme preference
+
+```dart
+// Getter
+ConfigController().themePreference.value;
+// Setter
+ConfigController().updateThemePreference(ThemeMode.dark);
+```
+
+### App-specific properties
+
+E.g.: Name of the current app
+
+```dart
+// Getter
+ConfigController().appName.value;
+// Setter
+ConfigController().updateAppName("newName");
+```
+
+### getConfigService
+
+Allows to access the low-level service which persists and loads the settings from a persistent
+storage.
+Currently only SharedPreferences/NSUserDefaults are supported.
+
+### getFileManager
+
+Allows to retrieve an instance of the FileManager to access saved files of the current app.
+
+### getPlatformLocale
+
+Retrieves the current platform locale, usually everything locale-depending is already handled by the
+framework.
+
+### getPlatformTimeZone
+
+Similar to `getPlatformLocale`, retrieves the current platform timezone.
+
+### getAppConfig
+
+Allows to access the original loaded app config.
+
+Instead of using this directly, try to use their respective getters in the controller directly, as
+this can contain stale values!
+
+To learn more about configuration loading, head over to [Configuration](wiki/Configuration).
+
+### customStartupProperties (get/update)
+
+A map of all custom properties that are sent in the StartupRequest and are then accessible from the
+server-side.
