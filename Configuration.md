@@ -97,6 +97,18 @@ void main() {
 }
 ```
 
+## Priority
+
+The detected app configurations are applied on top of each other in the following order:
+
+* The default config.
+* `appConfig` from the `FlutterUI` constructor.
+* `app.conf.json` file from assets.
+* `dev.conf.json` file from assets. **(Optional and not recommended for production)**
+
+The later one appears in the list, the more priority it gets, that means that a property defined in
+the json file will always override the one from the constructor config, and so on.
+
 ## App Config
 
 Every property is either allowed to be null or has a default value defined.
@@ -178,4 +190,3 @@ and production mode.
 | Property         | Type | Default | Description                                                                      |
 |------------------|:----:|:-------:|----------------------------------------------------------------------------------|
 | checkConstraints | bool |  true   | Whether data constraints sent by the server are respected while in offline mode. |
-
