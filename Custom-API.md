@@ -278,8 +278,8 @@ However, if you really want to access properties of a specific saved app use `Ap
 
 ### User settings
 
-Every property getter will return a `ValueListenable`, this can be used to listen for updates, however
-if you only need a one-time value, you can use `.value` on the Listenable.
+Every property getter will return a `ValueListenable`, this can be used to listen for updates,
+however if you only need a one-time value, you can use `.value` on the Listenable.
 
 And all property setters are async as the underlying persistence-platform is async.
 
@@ -337,3 +337,62 @@ To learn more about configuration loading, head over to [Configuration](Configur
 
 A map of all custom properties that are sent in the StartupRequest and are then accessible from the
 server-side.
+
+## UiService
+
+### i18n (Internationalization)
+
+Gives access to the provided translations.
+
+#### translate
+
+Translates the provided string using the currently active translations.
+If there is no matching translation, the original value is returned.
+
+### sendCommand
+
+Sends a command using the `CommandService` but handles the possible error by
+using `IUiService().handleAsyncError()`.
+
+Therefore, don't use `catchError` on this method, instead use the CommandService directly!
+
+### handleAsyncError
+
+Provides a multiple-purpose error handler for Futures which logs the exception and show a
+user-friendly dialog.
+
+### routeToMenu
+
+Routes the user to the application menu.
+
+### routeToWorkScreen
+
+Routes the user to the specified work screen, which will either trigger an OpenScreenCommand or
+displayed the already opened screen.
+
+### routeToSettings
+
+Routes the user to the settings page.
+
+### routeToLogin
+
+Routes the user to the login page.
+
+### routeToCustomScreen
+
+Routes the user to a custom screen, specified by the full path.
+
+### routeToAppOverview
+
+Routes the user to the app overview and stops the currently running app (if applicable).
+
+## CommandService
+
+### sendCommand
+
+Processes the incoming command by executing its processor and all follow-up commands.
+
+### sendCommands
+
+Processes the incoming commands the same as `sendCommand` but returns only after the last command
+finished executing.
