@@ -6,7 +6,7 @@ rest of the app.
 
 # registerScreen
 
-Registers a [Custom Screen](API#custom-screens) which either replaces an existing screen or adds a new one.
+Registers a Custom Screen which either replaces an existing screen or adds a new one.
 
 Although it is recommended to provide your own menu item via `menuItem`,
 especially when creating a new screen or replacing a screen in offline mode,
