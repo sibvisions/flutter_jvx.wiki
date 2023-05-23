@@ -64,11 +64,13 @@ void modifyCookies(List<Cookie> cookies) {
 
 ## modifyCommands
 
-Allows to modify the follow up commands after the execution of a command. Say, you wish to prevent the deletion of a screen once it has been closed, you could achieve this by excluding the DeleteScreenCommand of the list of commands. It would then not get executed. Be warned! This method gets executed on every possible command and their follow up commands. Significant performance issues can arise in the whole application the more this function takes to compute. This method can be called multiple times per second!
+Allows to modify the follow up commands after the execution of a command. Say, you wish to prevent the deletion of a screen once it has been closed, you could achieve this by excluding the DeleteScreenCommand of the list of commands. It would then not get executed.
+
+**Be warned!** This method gets executed on every possible command and their follow up commands. Significant performance issues can arise in the whole application the more this function takes to compute. This method can be called multiple times per second!
 
 ## modifyResponses
 
-A low-level variant of `modifyCommands`, can be used to modify the response of a request directly after we received them from the server. These are already parsed `ApiResponse` objects. To modify the raw response, see [handleResponse](https://github.com/sibvisions/flutter_jvx/wiki/Custom-API#handleResponse)
+A low-level variant of `modifyCommands`, can be used to modify the response of a request directly after we received them from the server. These are already parsed `ApiResponse` objects. To modify the raw response, see [handleResponse](API#handleResponse)
 
 ## handleResponse
 
