@@ -3,6 +3,8 @@
 In this section, we will explore the App Manager, a powerful class that allows developers to
 customize the behavior of our framework. By using the App Manager, you can override various internal app behavior as needed and hook onto certain actions the app is currently undertaking.
 
+[Example AppManager](https://github.com/sibvisions/flutter_jvx.example/blob/main/lib/screen_manager.dart)
+
 ## getMenuMode
 
 Allows to override the global menu mode. 
