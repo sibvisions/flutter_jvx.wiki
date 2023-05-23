@@ -253,8 +253,3 @@ Routes the user to the app overview and stops the currently running app (if appl
 ### sendCommand
 
 Processes the incoming command by executing its processor and all follow-up commands.
-
-### sendCommands
-
-Processes the incoming commands the same as `sendCommand` but returns only after the last command
-finished executing.
