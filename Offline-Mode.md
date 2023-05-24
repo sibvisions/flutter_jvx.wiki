@@ -20,7 +20,7 @@ To use the data, you need offline CustomScreens which are registered in the AppM
 
 The difference in setting up an offline screen vs an online screen is negligible. The only real difference is which data provider to use for the subscription. While online, a screen communicates his data requests with the server and must therefore use a data provider currently open on the server. An offline screen does not have this limitation. It can access all data provider which have been in the dedicated syncronization workscreen at the time of going offline. 
 
-### Example for data access:
+### Which screen can access which data
 Synchronization Workscreen "Sync" + an online/offline custom screen "Custom"
 
 While online, the screen "Custom" is not allowed to access data in data books not already contained in the server side screen "Custom". If it is an online screen that does not send online requests ([?](https://github.com/sibvisions/flutter_jvx/wiki/Custom-Screens#screen-properties)), it can't access any data at all.
