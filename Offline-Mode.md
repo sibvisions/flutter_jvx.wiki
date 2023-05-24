@@ -84,7 +84,7 @@ To prevent accidental discarding of changes, a follow-up question will appear.
 
 ![grafik](https://github.com/sibvisions/flutter_jvx/assets/72435900/bafa3d21-b826-4efa-b9b6-99e7c5a18c28)
 ## Synchronization of erroneous data
-The synchronization will, should any incompatibilities emerge (e.g. a new unique constraint on a column on the server which didn't exist when going offline), skip over incompatible rows instead of halting/terminating the entire process. Afterwards, a summary will be shown,*  and the device will be left in offline mode. 
+The synchronization will, should any incompatibilities emerge (e.g. a new unique constraint on a column on the server which didn't exist when going offline), skip over incompatible rows instead of halting/terminating the entire process. Afterwards, a summary will be shown, and the device will be left in offline mode. 
 
 All successfully synchronized data rows will be excluded from further synchronization attempts. 
 Any changes to already synchronized items will of course be synchronized at the next attempt. 
