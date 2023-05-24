@@ -25,7 +25,7 @@ Synchronization Workscreen "Sync" + an online/offline custom screen "Custom"
 
 While online, the screen "Custom" is not allowed to access data in data books not already contained in the server side screen "Custom". If it is an online screen that does not send online requests ([?](https://github.com/sibvisions/flutter_jvx/wiki/Custom-Screens#screen-properties)), it can't access any data at all.
 
-While offline, the screen "Custon" is now allowed to access all data books which were present in the screen "Sync" at the time of going offline. 
+While offline, the screen "Custom" is now allowed to access all data books which were present in the screen "Sync" at the time of going offline. It is not allowed to access data provider of his online past. As communication with the server is cut and the data provider has not been downloaded while going offline.
 
 | Screen Name | Custom | Online | Offline | Sends Requests | Open Data Provider Server-side | Can access data provider Online/Offline |
 |--|--|--|--|--|--|--|
