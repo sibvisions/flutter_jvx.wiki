@@ -38,7 +38,8 @@ While offline, the screen "Custom" is now allowed to access all data books which
 # Going offline
 To go offline, simply press the OfflineButton. A progress bar will be shown, detailing the steps being taken by the app to go offline.
 
-![grafik](https://github.com/sibvisions/flutter_jvx/assets/72435900/9e200274-6e72-43e0-bd1f-eb43b35c92da)
+![grafik](https://github.com/sibvisions/flutter_jvx/assets/72435900/194d9686-fc29-47ce-ab8d-3907909fd931)
+
 ## Indicator
 To further signal the user that the app is currently offline, a banner will be shown underneath the app bar, while the app bar itself paints itself grey.
 
@@ -119,4 +120,5 @@ Any changes to already synchronized items will of course be synchronized at the 
     - No data will be deleted.
     - On the next re-sync, every completely synced databook (Even with failed rows), will not be synced again, only if new changes have occured.
     - Opens a dialog stating that there has been an error, with the option of immediately retrying the synchronization.
-    - - ![grafik](https://github.com/sibvisions/flutter_jvx/assets/72435900/c508277e-f674-43da-991c-f472737ef9b1)
+
+![grafik](https://github.com/sibvisions/flutter_jvx/assets/72435900/c508277e-f674-43da-991c-f472737ef9b1)
