@@ -4,9 +4,10 @@ specialized screens that integrate natively. This documentation provides guideli
 custom JVx screens, allowing you to create tailored user interfaces that seamlessly blend with the
 rest of the app.
 
-# registerScreen
+# registerScreen - [App Manager](https://github.com/sibvisions/flutter_jvx/wiki/API#appmanager)
 
-Registers a Custom Screen which either replaces an existing screen or adds a new one.
+Registers a Custom Screen which either replaces an existing screen or adds a new one. 
+Should be put into the constructor of the App Manager.
 
 Although it is recommended to provide your own menu item via `menuItem`,
 especially when creating a new screen or replacing a screen in offline mode,
