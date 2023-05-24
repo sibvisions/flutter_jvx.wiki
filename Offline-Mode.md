@@ -1,5 +1,5 @@
 
-The offline mode is a way to use apps without a permanent internet connection. It downloads all data beforehand and then while offline, lets it be shown, edited, deleted and inserted. Once you go back online, all the changes are synchronized with the server. But for this, several steps must be taken first.
+The offline mode is a way to use apps without a permanent internet connection. It downloads all data beforehand and then, while offline, lets it be shown, edited, deleted and inserted. Once you go back online, all the changes are synchronized with the server. But for this, several steps must be taken first.
 
 # Prerequisites
 
@@ -11,12 +11,12 @@ A dedicated synchronization workscreen for the purpose of going offline. This wo
 * An OfflineButton (JVx.mobile) - A dedicated button that signals the Flutter app to go offline when it is pressed.
   * Can still have an event action. When pressed, the action will be executed on the server. After the action has been executed, signals the Flutter app to go offline. Any preparation steps the app should take before going offline should be done in this action. 
 
-**Beware!** All the offline accessible data must be fetched first. Either in the event action of the OfflineButton or before. The server does not explicitely fetch all data sources before going offline. 
+**Beware!** All the offline accessible data must be fetched first. Either in the event action of the OfflineButton or before. The server does not explicitly fetch all data sources before going offline. 
 Once you have all this, there is nothing else to do other than pressing the OfflineButton. 
 
 ## In the Flutter application
 
-To use the data, you need offline CustomScreens which are registered in the AppManager. On how to to this, read [here!](https://github.com/sibvisions/flutter_jvx/wiki/Custom-Screens)
+To use the data, you need offline CustomScreens which are registered in the AppManager. On how to do this, read [here!](https://github.com/sibvisions/flutter_jvx/wiki/Custom-Screens)
 
 The difference in setting up an offline screen vs an online screen is negligible. The only real difference is which data provider to use for the subscription. While online, a screen communicates his data requests with the server and must therefore use a data provider currently open on the server. An offline screen does not have this limitation. It can access all data provider which have been in the dedicated syncronization workscreen at the time of going offline. 
 
@@ -54,7 +54,7 @@ The following section provides a high-level overview of the procedure involved i
     - Updates configuration settings and saves the necessary information, such as which workscreen to use for the future synchronization.
     - A progress dialog is displayed.
 4.  Fetching Data  ("Fetching offline data")
-    - Fetches all relevant data from the server (All data data provider contained in this workscreen)
+    - Fetches all relevant data from the server (All data provider contained in this workscreen)
 
 5.  Database Initialization ("Processing data")
     - Creates an offline repository, which then handles all requests formerly going to the server.
@@ -74,17 +74,17 @@ The following section provides a high-level overview of the procedure involved i
 A button in the appbar of the menu lets you synchronize the data. 
 ![grafik](https://github.com/sibvisions/flutter_jvx/assets/72435900/1eaece46-0f7b-41c0-9306-43fe423041e9)
 
-There are 2 options of going online. One ("YES") synchronizes all the changes made while offline and the other ("Discard changes") lets you go online without synchronizing. Both will show a progress bar, much like going offline, yet the former additionally shows the synchronization progress, while the latter will delete all your local changes and just skip the data transfer. 
+There are 2 options of going online. One ("YES") synchronizes all the changes made while offline, and the other ("Discard changes") lets you go online without synchronizing. Both will show a progress bar, much like going offline, yet the former additionally shows the synchronization progress, while the latter will delete all your local changes and just skip the data transfer. 
 
 "No" or clicking outside the dialog will just close it and effectively stay in the offline mode.
 
 ![grafik](https://github.com/sibvisions/flutter_jvx/assets/72435900/43c2a700-a3ce-4eef-a5ef-f6c05ea99817)
 
-To prevent accidental discarding of changes, a follow up question will appear. 
+To prevent accidental discarding of changes, a follow-up question will appear. 
 
 ![grafik](https://github.com/sibvisions/flutter_jvx/assets/72435900/bafa3d21-b826-4efa-b9b6-99e7c5a18c28)
 ## Synchronization of erroneous data
-The synchronization will, should any incompatibilities emerge (e.g. a new unique constraint on a column on the server which didn't exist when going offline), skip over incompatible rows instead of halting/terminating the entire process. Afterwards, a summary will be shown and the device will be left in offline mode. 
+The synchronization will, should any incompatibilities emerge (e.g. a new unique constraint on a column on the server which didn't exist when going offline), skip over incompatible rows instead of halting/terminating the entire process. Afterwards, a summary will be shown,*  and the device will be left in offline mode. 
 
 All successfully synchronized data rows will be excluded from further synchronization attempts. 
 Any changes to already synchronized items will of course be synchronized at the next attempt. 
@@ -117,5 +117,5 @@ Any changes to already synchronized items will of course be synchronized at the 
  7. Any other error during execution of the synchronization
     - Will stay in offline mode. 
     - No data will be deleted.
-    - On the next resync, every completely synched databook (Even with failed rows), will not be synced again, only if new changes have occured.
-    - Opens a dialog stating that there has been an error with the option of immediately retrying the synchronization.
+    - On the next re-sync, every completely synced databook (Even with failed rows), will not be synced again, only if new changes have occured.
+    - Opens a dialog stating that there has been an error, with the option of immediately retrying the synchronization.
