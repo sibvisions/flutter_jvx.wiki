@@ -41,6 +41,7 @@ To go offline, simply press the OfflineButton. A progress bar will be shown, det
 ![grafik](https://github.com/sibvisions/flutter_jvx/assets/72435900/9e200274-6e72-43e0-bd1f-eb43b35c92da)
 ## Indicator
 To further signal the user that the app is currently offline, a banner will be shown underneath the app bar, while the app bar itself paints itself grey.
+
 ![grafik](https://github.com/sibvisions/flutter_jvx/assets/72435900/2eefccfa-1f9a-4ef5-9c46-2342b7fdc976)
 ## Under the hood
 The following section provides a high-level overview of the procedure involved in transitioning an application to offline mode.
@@ -78,7 +79,9 @@ There are 2 options of going online. One ("YES") synchronizes all the changes ma
 "No" or clicking outside the dialog will just close it and effectively stay in the offline mode.
 
 ![grafik](https://github.com/sibvisions/flutter_jvx/assets/72435900/43c2a700-a3ce-4eef-a5ef-f6c05ea99817)
+
 To prevent accidental discarding of changes, a follow up question will appear. 
+
 ![grafik](https://github.com/sibvisions/flutter_jvx/assets/72435900/bafa3d21-b826-4efa-b9b6-99e7c5a18c28)
 ## Synchronization of erroneous data
 The synchronization will, should any incompatibilities emerge (e.g. a new unique constraint on a column on the server which didn't exist when going offline), skip over incompatible rows instead of halting/terminating the entire process. Afterwards, a summary will be shown and the device will be left in offline mode. 
