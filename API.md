@@ -1,19 +1,23 @@
+
 # AppManager
 
-In this section, we will explore the App Manager, a powerful class that allows developers to
-customize the behavior of our framework. By using the App Manager, you can override various internal app behavior as needed and hook onto certain actions the app is currently undertaking.
+This section will explore the App Manager, a powerful class that allows developers to
+customize the behavior of this framework. Using the App Manager allows overriding various internal app behaviors and hook onto certain actions the app is currently undertaking.
 
 [Example AppManager](https://github.com/sibvisions/flutter_jvx.example/blob/main/lib/screen_manager.dart)
 
-## getMenuMode
+## Change the main menu style
+```dart
+MenuMode? getMenuMode(MenuMode pCurrentMode)
+```
 
-Allows to override the global menu mode. 
+Allows to override the global menu mode, which changes the way the menu represents its items.
 The following modes are permissible: GRID, LIST, DRAWER, TABS
-Returning null uses the current mode.
 
+### Example 
 ```dart
 @override
-MenuMode? getMenuMode(MenuMode pCurrentMode) {
+MenuMode getMenuMode(MenuMode pCurrentMode) {
   if (pCurrentMode == MenuMode.LIST) {
     return MenuMode.TABS;
   }
@@ -21,10 +25,14 @@ MenuMode? getMenuMode(MenuMode pCurrentMode) {
 }
 ```
 
-## modifyMenuModel
+## Add or remove menu items 
+```dart
+void modifyMenuModel(MenuModel pMenuModel)
+```
 
-Allows to manually add menu items or modify exiting items. Your registered CustomScreens are contained in the provided MenuModel as MenuItemModels. There is no need to add them here.
+Allows to manually add menu items or modify exiting items. Registered CustomScreens are already contained in the provided MenuModel as MenuItemModels. 
 
+### Example 
 ```dart
 @override
 void modifyMenuModel(MenuModel pMenuModel) {
@@ -39,11 +47,13 @@ void modifyMenuModel(MenuModel pMenuModel) {
 }
 ```
 
-## modifyHeaders
+## Add or remove headers for requests
+```dart
+void modifyHeaders(Map<String, dynamic> headers)
+```
+Can be used to add, modify or remove headers from the list for each request.
 
-Can be used to modify the list before each request, add new headers or remove exiting
-ones.
-
+### Example 
 ```dart
 @override
 void modifyHeaders(Map<String, dynamic> headers) {
@@ -51,10 +61,13 @@ void modifyHeaders(Map<String, dynamic> headers) {
 }
 ```
 
-## modifyCookies
+## Add or remove cookies for requests
+```dart
+void modifyCookies(List<Cookie> cookies)
+```
+Same as `modifyHeaders`. Allows to modify the cookies for each request.
 
-Same as `modifyHeaders`, allows to modify the cookies before each request.
-
+### Example 
 ```dart
 @override
 void modifyCookies(List<Cookie> cookies) {
@@ -64,59 +77,131 @@ void modifyCookies(List<Cookie> cookies) {
 }
 ```
 
-## modifyCommands
+## Intercept command 
+```dart
+BaseCommand? interceptCommand(BaseCommand pSentCommand)
+```
+Can be used to modify a command which is to be executed. Default implementation returns original [pSentCommand]. This method can be used to modify command properties, return a different command or even return null to cancel the command.  
 
-Allows to modify the follow up commands after the execution of a command. Say, you wish to prevent the deletion of a screen once it has been closed, you could achieve this by excluding the DeleteScreenCommand of the list of commands. It would then not get executed.
+**Be warned!** This method gets executed on every possible command.  
+Significant performance issues can arise in the whole application the more this function takes to compute.  
+This method can be called multiple times within a second.
 
-**Be warned!** This method gets executed on every possible command and their follow up commands. Significant performance issues can arise in the whole application the more this function takes to compute. This method can be called multiple times per second!
+### Example 
+How to intercept SetValuesCommands and block the ones which want to modify the databook called "BLOCKED"
+```dart
+@override
+BaseCommand? interceptCommand(BaseCommand pSentCommand) {
+	if (pSentCommand is SetValuesCommand && pSentCommand.dataProvider == "BLOCKED") {  
+	  return null;  
+	}
+}  
+  
+return pSentCommand;
+```
 
-## modifyResponses
+##  Intercept follow up commands - Modify, Block, Change
+```dart
+void modifyFollowUpCommands(BaseCommand pParentCommand, List<BaseCommand> pFollowUpCommands)
+```
+Can be used to modify the commands which follow on a recently executed command.  
+This method can be used to modify command properties, return different commands or remove commands to cancel them.  
 
-A low-level variant of `modifyCommands`, can be used to modify the response of a request directly after we received them from the server. These are already parsed `ApiResponse` objects. To modify the raw response, see [handleResponse](API#handleResponse)
+**Be warned!** This method gets executed on every possible command.  
+Significant performance issues can arise in the whole application the more this function takes to compute.  
+This method can be called multiple times within a second.
 
-## handleResponse
+### Example 
+How to block the execution of every follow up command of the PressButtonCommand when the button "btnLogout" had been pressed.
+```dart
+@override
+void modifyFollowUpCommands(BaseCommand pParentCommand, List<BaseCommand> pFollowUpCommands) {
+	if (pParentCommand is PressButtonCommand && pParentCommand.componentName == "btnLogout") {  
+	  pFollowUpCommands.clear();  
+	}
+}
+```
+## Intercept responses - Modify, Block, Change
+```dart
+void modifyResponses(ApiInteraction responses)
+```
 
+A low-level variant of `modifyFollowUpCommands`. Can be used to modify the responses of a request directly after they have been parsed from the response. So called `ApiResponse` objects. To modify the raw response, see [handleResponse](API#handleResponse)
+
+## Raw response - Modify, Change [e.g. Handle 2FA]
+```dart
+Future<Response> handleResponse(  
+  ApiRequest request,  
+  Response originalResponse,  
+  Future<Response> Function() resendRequest,  
+)
+```
 Allows to fully handle a response returned by the server, before the response gets parsed by us into their respective `ApiResponse` objects.
 Useful for custom 2FA handling and its possible to trigger a resend of the original request.
 
-Example usage for 2FA implementation:
+### Example 
+2FA implementation:
 
 ```dart
 @override
-Future<Response?> handleResponse(ApiRequest request, Response originalResponse, Function resendRequest) async {
+Future<Response> handleResponse(ApiRequest request, Response originalResponse, Function resendRequest) async {
   String responseBody = utf8.decode(originalResponse.data, allowMalformed: true);
   if (responseBody.contains("login.microsoftonline.com")) {
-    // handle2FA(responseBody);
-    return resendRequest();
+    bool success = await handle2FA(responseBody);
+    if (success) {
+	    return resendRequest();
+	  } else {
+		  return originalResponse;
+		}
   }
-  return null;
+  return originalResponse;
 }
 ```
 
-## onInitStartup
+## Callback immediately before startup
+```dart
+void onInitStartup()
+```
+Is being called before a startup of an app is executed.
 
-Is being called in the beginning on every startup of a new app.
+## Callback for a successful startup
+```dart
+void onSuccessfulStartup()
+```
+Is being called after a successful startup of an app. Every follow up command of the startup has been executed as well. To intercept follow up commands use [modifyFollowUpCommands]()
 
-## onSuccessfulStartup
-
-Is being called on every successful startup of a new app.
-
-## onMenuPage
-
+## Callback when routing to the menu
+```dart
+void onMenuPage(String pScreenName)
+```
 Is being called when we route to the menu.
 This happens either directly after the startup (in case of an auto-login) or after the
 login.
 
-## onScreenPage
+## Callback when routing to a workscreen
+```dart
+void onScreenPage(String pScreenName)
+```
+Is being called with the name of the screen when we route to a work screen.
 
-Is being called when we route to a work screen.
+### Get the menu item of this screen
 
-## onSettingPage
+```dart
+IUiService().getMenuItem(pScreenName);
+```
+
+## Callback when routing to the settings page
+```dart
+void onSettingPage()
+```
 
 Is being called when we route to the settings.
 This can happen while an app is actively running or the user is on the app overview.
 
-## onLoginPage
+## Callback when routing to the login page
+```dart
+void onLoginPage()
+```
 
 Is being called when we route to the login.
 
@@ -125,34 +210,40 @@ Is being called when we route to the login.
 Services are classes that provide various "business logic" methods that are used internally by the
 framework but also accessible for custom app developers.
 
-Every service is accessible by using the constructor of their interface, this retrieves the
-singleton instance of the particular service.
+Every service is accessible by using the constructor of their interface, which in turn retrieves the
+singleton instance of the service.
 
-E.g.:
-
+### Example
+How to send a command with the UiService
 ```dart
-IUiService();
+IUiService().sendCommand(BaseCommand());
 ```
 
-## ConfigController
+## ConfigService
 
 Allows to read, update and listen to user settings and manages the file manager.
 
-The config controller usually loads all properties of the currently running app, if
-any, therefore, there is no need to request properties for specific apps.<br>
-However, if you really want to access properties of a specific saved app use `App.getApp`.
+The config controller loads all properties of the currently running app, if
+any.
+
+### Access config of any app
+ Access to properties of an app, which is currently not running, is possible through the _App_ class.
+
+```dart
+App.getApp(String id, {bool forceIfMissing = false})
+```
 
 ### User settings
 
-Every property getter will return a `ValueListenable`, this can be used to listen for updates,
-however if you only need a one-time value, you can use `.value` on the Listenable.
+Every property getter will return a `ValueListenable`, this can be used to listen for updates.
+If listening to a value is not needed, it can simple be accessed by calling `.value` on the Listenable.
 
-And all property setters are async as the underlying persistence-platform is async.
+All property setters are async as the underlying persistence-platform is async.
 
 ### Global properties
+Global properties affect the framework itself. They adjust values and properties that change the way any loaded app is represented. They can change, but they carry over to any app currently running, regardless of what app is running. An example is the current theme mode of either dark or light. 
 
-E.g.: Current theme preference
-
+#### Example
 ```dart
 // Getter
 ConfigController().themePreference.value;
@@ -160,10 +251,10 @@ ConfigController().themePreference.value;
 ConfigController().updateThemePreference(ThemeMode.dark);
 ```
 
-### App-specific properties
+### App properties
+App properties are the opposite of global properties and are affected by the app that is currently running. An example is the app name. Depending on which app is currently running, these values change.
 
-E.g.: Name of the current app
-
+#### Example
 ```dart
 // Getter
 ConfigController().appName.value;
@@ -171,38 +262,50 @@ ConfigController().appName.value;
 ConfigController().updateAppName("newName");
 ```
 
-### getConfigService
-
+### ConfigHandler
 Allows to access the low-level service which persists and loads the settings from a persistent
-storage.
-Currently only SharedPreferences/NSUserDefaults are supported.
+storage. Currently only SharedPreferences/NSUserDefaults are supported.
 
-### getFileManager
+### FileManager
+```dart
+IFileManager getFileManager()
+```
 
 Allows to retrieve an instance of the FileManager to access saved files of the current app.
 
-### getPlatformLocale
+### Locale
+```dart
+String getPlatformLocale()
+```
+Retrieves the current platform locale. The framwork usually already handles the locale .
 
-Retrieves the current platform locale, usually everything locale-depending is already handled by the
-framework.
+### Time Zone
 
-### getPlatformTimeZone
-
+```dart
+String? getPlatformTimeZone()
+```
 Similar to `getPlatformLocale`, retrieves the current platform timezone.
 
-### getAppConfig
+### Retrieve original app configuration
+```dart
+AppConfig? getAppConfig()
+```
 
-Allows to access the original loaded app config.
-
-Instead of using this directly, try to use their respective getters in the controller directly, as
-this can contain stale values!
+Retrieves the original config of the framework app. This contains stale values and do not represent the current active configuration.
+*This is not the configuration of a running JVx app!*
 
 To learn more about configuration loading, head over to [Configuration](Configuration).
 
-### customStartupProperties (get/update)
+### Add/Remove custom parameters to the startup
 
-A map of all custom properties that are sent in the StartupRequest and are then accessible from the
-server-side.
+```dart
+// Getter
+Map<String, dynamic> getCustomStartupProperties()
+// Setter
+void updateCustomStartupProperties(String pKey, dynamic pValue)
+```
+A map of all custom properties that are sent in the StartupRequest and are then accessible for the
+server.
 
 ## UiService
 
