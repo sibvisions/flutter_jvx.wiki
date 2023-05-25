@@ -14,7 +14,7 @@ MenuMode? getMenuMode(MenuMode pCurrentMode)
 Allows to override the global menu mode, which changes the way the menu represents its items.
 The following modes are permissible: GRID, LIST, DRAWER, TABS
 
-### Example 
+**Example **
 ```dart
 @override
 MenuMode getMenuMode(MenuMode pCurrentMode) {
@@ -32,7 +32,7 @@ void modifyMenuModel(MenuModel pMenuModel)
 
 Allows to manually add menu items or modify exiting items. Registered CustomScreens are already contained in the provided MenuModel as MenuItemModels. 
 
-### Example 
+**Example **
 ```dart
 @override
 void modifyMenuModel(MenuModel pMenuModel) {
@@ -53,7 +53,7 @@ void modifyHeaders(Map<String, dynamic> headers)
 ```
 Can be used to add, modify or remove headers from the list for each request.
 
-### Example 
+**Example **
 ```dart
 @override
 void modifyHeaders(Map<String, dynamic> headers) {
@@ -67,7 +67,7 @@ void modifyCookies(List<Cookie> cookies)
 ```
 Same as `modifyHeaders`. Allows to modify the cookies for each request.
 
-### Example 
+**Example** 
 ```dart
 @override
 void modifyCookies(List<Cookie> cookies) {
@@ -87,7 +87,7 @@ Can be used to modify a command which is to be executed. Default implementation 
 Significant performance issues can arise in the whole application the more this function takes to compute.  
 This method can be called multiple times within a second.
 
-### Example 
+**Example **
 How to intercept SetValuesCommands and block the ones which want to modify the databook called "BLOCKED"
 ```dart
 @override
@@ -111,7 +111,7 @@ This method can be used to modify command properties, return different commands 
 Significant performance issues can arise in the whole application the more this function takes to compute.  
 This method can be called multiple times within a second.
 
-### Example 
+**Example **
 How to block the execution of every follow up command of the PressButtonCommand when the button "btnLogout" had been pressed.
 ```dart
 @override
@@ -139,7 +139,7 @@ Future<Response> handleResponse(
 Allows to fully handle a response returned by the server, before the response gets parsed by us into their respective `ApiResponse` objects.
 Useful for custom 2FA handling and its possible to trigger a resend of the original request.
 
-### Example 
+**Example**
 2FA implementation:
 
 ```dart
@@ -213,7 +213,7 @@ framework but also accessible for custom app developers.
 Every service is accessible by using the constructor of their interface, which in turn retrieves the
 singleton instance of the service.
 
-### Example
+**Example**
 How to send a command with the UiService
 ```dart
 IUiService().sendCommand(BaseCommand());
@@ -243,7 +243,7 @@ All property setters are async as the underlying persistence-platform is async.
 ### Global properties
 Global properties affect the framework itself. They adjust values and properties that change the way any loaded app is represented. They can change, but they carry over to any app currently running, regardless of what app is running. An example is the current theme mode of either dark or light. 
 
-#### Example
+**Example**
 ```dart
 // Getter
 ConfigController().themePreference.value;
@@ -254,7 +254,7 @@ ConfigController().updateThemePreference(ThemeMode.dark);
 ### App properties
 App properties are the opposite of global properties and are affected by the app that is currently running. An example is the app name. Depending on which app is currently running, these values change.
 
-#### Example
+**Example**
 ```dart
 // Getter
 ConfigController().appName.value;
