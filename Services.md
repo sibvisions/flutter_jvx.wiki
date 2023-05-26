@@ -128,7 +128,7 @@ FlutterUI.translateLocal("TEXT");
 Future<void> sendCommand(BaseCommand command)
 ```
 
-Sends a command using the `CommandService`s `sendCommand` but handles possible errors by catching errors and passing them on to `IUiService().handleAsyncError()`. The Future returned by this method will not fire errors, so `.catchError` will not work. `.then`s will be executed. To use custom error handling and/or get notified about the success of a command, it is recommended to use the `CommandService`.
+Sends a command using the _[CommandService](#commandservice)_ `sendCommand` but handles possible errors by catching errors and passing them on to `IUiService().handleAsyncError()`. The Future returned by this method will not fire errors, so `.catchError` will not work. `.then`s will be executed. For custom error handling and/or to get notified about the success of a command, it is recommended to use the _[CommandService](#commandservice)_.
 
 ## Handle Future-Errors
 First and foremost, how to handle errors of futures is completely up to the developer. The following function just provides a basic dialog for an error and logs them to the server if the app is currently in session. This allows client side errors to be provided to the server for potential server-side logging. 
