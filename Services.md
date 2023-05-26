@@ -101,54 +101,90 @@ server.
 
 # UiService
 
-## i18n (Internationalization)
+## Internationalization & Translations
 
-Gives access to the provided translations.
+```dart
+I18n i18n();
+```
 
-### translate
+Gives access to the provided translations. To translate a text, simply invoke `.translate("Text to translate")`. Translates the provided string using the currently active translations. If there is no matching translation, the original value is returned.
 
-Translates the provided string using the currently active translations.
-If there is no matching translation, the original value is returned.
+There are 2 methods. 
+```dart
+// Translates text with app translation, falls back onto [translateLocal]
+String translate(String text)
+// Translates text with local translation included in flutter_jvx. Falls back onto the string itself.
+String translateLocal(String text)
+```
 
-## sendCommand
+For convenience sake, these two functions are exposed in the FlutterUI class as static methods.
+```dart
+FlutterUI.translate("TEXT");
+FlutterUI.translateLocal("TEXT");
+```
 
-Sends a command using the `CommandService` but handles the possible error by
-using `IUiService().handleAsyncError()`.
+## Execute a command
+```dart
+Future<void> sendCommand(BaseCommand command)
+```
 
-Therefore, don't use `catchError` on this method. If have a need to handle the errors, use the CommandService instead.
+Sends a command using the `CommandService`s `sendCommand` but handles possible errors by catching errors and passing them on to `IUiService().handleAsyncError()`. The Future returned by this method will not fire errors, so `.catchError` will not work. `.then`s will be executed. To use custom error handling and/or get notified about the success of a command, it is recommended to use the `CommandService`.
 
-## handleAsyncError
+## Handle Future-Errors
+First and foremost, how to handle errors of futures is completely up to the developer. The following function just provides a basic dialog for an error and logs them to the server if the app is currently in session. This allows client side errors to be provided to the server for potential server-side logging. 
 
-Provides a multiple-purpose error handler for Futures which logs the exception and shows a
-user-friendly dialog.
+```dart
+handleAsyncError(Object error, StackTrace stackTrace)
+```
 
-## routeToMenu
+Provides a multiple-purpose error handler for Futures which logs the exception and shows a user-friendly dialog.
 
-Routes the user to the application menu.
+## Routing to the menu
+```dart
+void routeToMenu({bool pReplaceRoute = false})
+```
+Routes the user to the application menu. If `pReplaceRoute` is `true`, then the route will not add to the history, but replaces it, preventing  
 
-## routeToWorkScreen
+## Routing to a workscreen
+```dart
+void routeToWorkScreen({required String pScreenName, bool pReplaceRoute = false})
+```
+Routes the user to the specified work screen. All necessary server communication will be handles by the workscreen instance once routed there.
 
-Routes the user to the specified work screen, which will either trigger an OpenScreenCommand or
-displayed the already opened screen.
+## Routing to the settings
+```dart
+void routeToSettings({bool pReplaceRoute = false})
+```
+Routes the user to the settings page. 
 
-## routeToSettings
+This will work even in the webframe, which usually has the settings as a drawer on the right hand side of the menu. So only if you explicitly want to route to the settings page, should you do so with this function in the web.
 
-Routes the user to the settings page.
+## Routing to the login page
+```dart
+void routeToLogin({LoginMode? mode, Map<String, dynamic>? pLoginProps})
+```
 
-## routeToLogin
+Routes the user to the login page. Clears the routing history!
 
-Routes the user to the login page.
+**Acceptable LoginMode values**
 
-## routeToCustomScreen
+* Manual
+* ChangePassword
+* ChangeOneTimePassword
+* LostPassword
+* Automatic
+* MFTextInput
+* MFWait
+* MFURL
 
-Routes the user to a custom screen, specified by the full path.
-
-## routeToAppOverview
-
-Routes the user to the app overview and stops the currently running app (if applicable).
+## Routing to the app overview
+```dart
+Future<void> routeToAppOverview()
+```
+Routes the user to the app overview and stops the currently running app (if applicable). Clears the routing history!
 
 # CommandService
 
-## sendCommand
+## Send commands without inplizit error handling
 
-Processes the incoming command by executing its processor and all follow-up commands.
+Processes the incoming command by executing its processor and all follow-up commands. Unlike `sendCommand` of the _UiService_, this does not handle the errors, nor will the dialog open for errors. They will be thrown normally and must be handled.
