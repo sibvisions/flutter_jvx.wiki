@@ -189,7 +189,8 @@ void onScreenPage(String pScreenName)
 ```
 Is being called with the name of the screen when we route to a work screen.
 
-## Get the menu item of this screen
+**Example**
+The name can be used to, for example, get the menu item of this screen.
 
 ```dart
 IUiService().getMenuItem(pScreenName);
