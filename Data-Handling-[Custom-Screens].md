@@ -1,8 +1,4 @@
-In this section, we will explore the seamless integration of custom JVx screens into our app. By
-leveraging the power of Flutter, developers can extend the functionality of the application with
-specialized screens that integrate natively. This documentation provides guidelines on integrating
-custom JVx screens, allowing you to create tailored user interfaces that seamlessly blend with the
-rest of the app.
+In this section, we will explore the seamless integration of custom screens into our app and fill them with data. Developers can extend the functionality of the application with specialized screens that integrate natively.
 
 # How to register a custom screen
 See [here](https://github.com/sibvisions/flutter_jvx/wiki/App-Manager#how-to-register-a-custom-screen).
