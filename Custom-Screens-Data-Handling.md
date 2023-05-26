@@ -23,7 +23,10 @@ static const String CONTACT_DATA_PROVIDER = "JVxMobileDemo/Con-CG/contacts#4";
 static const String COLUMN_NAME_PHONE = "PHONE";
 ```
 
-## registerDataSubscription
+## How to receive data
+```dart
+IUiService().registerDataSubscription(DataSubscription());
+```
 
 Every component/widget that should get notified about relevant changes to a data provider must be
 subscribed. The first requirement is that the widget is a StatefulWidget to hold the data.
@@ -33,31 +36,33 @@ dispose) Functions you must use to subscribe/unsubscribe these subscriptions.
 In your `State.initState()` method register your state to receive data updates.
 
 ```dart
-IUiService().registerDataSubscription(
+DataBook.subscribeToDataBook(
   pDataSubscription: DataSubscription(
-    subbedObj: this,
-    dataProvider: model.dataProvider,
-    from: 0,
-    to: FlTableWrapper.DEFAULT_ITEM_COUNT_PER_PAGE * pageCount,
-    onSelectedRecord: _receiveSelectedRecord,
-    onDataChunk: _receiveTableData,
-    onMetaData: _receiveMetaData,
-    onReload: _onDataProviderReload,
-    onDataToDisplayMapChanged: _onDataToDisplayMapChanged,
-    dataColumns: null,
+    pSubObject: this,
+    pDataProvider: model.dataProvider,
+    pFrom: 0,
+    pTo: FlTableWrapper.DEFAULT_ITEM_COUNT_PER_PAGE * pageCount,
+    pOnSelectedRecord: _receiveSelectedRecord,
+    pOnDataChunk: _receiveTableData,
+    pOnMetaData: _receiveMetaData,
+    pOnReload: _onDataProviderReload,
+    pOnDataToDisplayMapChanged: _onDataToDisplayMapChanged,
+    pOnPage: _onPage,
+    pDataColumns: null,
   ),
 );
 ```
 
-## disposeDataSubscription
-
+## How to stop receiving data
 Dispose your subscription in your `State.dispose()` method.
 
 ```dart
-IUiService().disposeDataSubscription(pSubscriber: this);
+DataBook.unsubscribeToDataBook(pSubObject: this);
 ```
 
-## DataSubscription
+## What is a data subscription?
+
+A _DataSubscription_ defines in what way you want to be subscribed to a data provider. Whether you only want to receive the currently selected record, all data or just a small subsegment of the data.  
 
 | Property                  | Required | Description                                                                                                                                                                                                 |
 |---------------------------|:--------:|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -73,25 +78,9 @@ IUiService().disposeDataSubscription(pSubscriber: this);
 | onReload                  |    O     | Called with the selected row index of the data provider when it has been reloaded by the server. The return value of this function then acts as the new `to` of this subscription.                          |
 | onPage                    |    O     | Will be called when a data page is reloaded.                                                                                                                                                                |
 
-### onSelectedRecord
+### Object: DataRecord
 
-Will be called if the currently selected record of a data provider changes.
-
-```dart
-IUiService().registerDataSubscription(
-  pDataSubscription: DataSubscription(
-    subbedObj: this,
-    dataProvider: CONTACT_DATA_PROVIDER,
-    dataColumns: [COLUMN_NAME_PHONE],
-    onSelectedRecord: (DataRecord? dataRecord) {
-      // ...
-      setState(() {});
-    },
-  ),
-);
-```
-
-#### DataRecord
+Received via the onSelectedRecord callback.
 
 Null if no record is selected or if the selected record is not fetched.
 
@@ -104,14 +93,9 @@ Null if no record is selected or if the selected record is not fetched.
 
 You can then use `dataRecord?.values` to retrieve the data.
 
-### onDataChunk
+### Object: DataChunk
 
-Will be called if the data in the subscribed range has been changed.
-
-onDataChunk can only be used if from is >= 0. Will receive records up to `to`. If no `to` is set,
-will receive all the data of this data provider.
-
-#### DataChunk
+Received via the onDataChunk callback.
 
 | Property         | Description                                                                                         |
 |------------------|-----------------------------------------------------------------------------------------------------|
@@ -122,17 +106,109 @@ will receive all the data of this data provider.
 
 You can then use `dataChunk.data` to retrieve the data.
 
+# Filter
+_Filter_ is a simple chain of `AND`. Every column has to have their exact values. 
+
 ```dart
-IUiService().registerDataSubscription(
-  pDataSubscription: DataSubscription(
-    subbedObj: this,
-    dataProvider: CONTACT_DATA_PROVIDER,
-    from: 0,
-    dataColumns: [COLUMN_NAME_EVENT, COLUMN_NAME_DAYS_FROM_TODAY],
-    onDataChunk: (DataChunk dataChunk) {
-       // ...
-      setState(() {});
-    },
-  ),
-);
+  Filter({
+    required this.columnNames,
+    required this.values,
+  });
+```
+
+# FilterCondition
+_FilterCondition_ is the more complex type of filter. It is possible to chain multiple conditions, add them into one. 
+
+```dart
+  FilterCondition({
+    this.columnName,
+    this.value,
+    this.operatorType = OperatorType.AND,
+    this.compareType = CompareType.EQUALS,
+    this.not = false,
+    this.condition,
+    this.conditions = const [],
+  });
+```
+
+**_CompareType_ accepted values**
+
+* EQUALS
+* LIKE
+* LIKE_IGNORE_CASE
+* LESS
+* LESS_EQUALS
+* GREATER
+* GREATER_EQUALS
+
+# DataBook
+The DataBook class exposes several static methods that help you manipulate data more easily.
+
+## Property: asyncErrorHandling 
+This property is added to these static methods. Default is `true`. If true, errors are handled and an error dialog is shown. If false, throws the errors directly.
+
+## Filter the data provider
+If you want to filter the data provider.
+
+```dart
+Future<void> filterRecords({
+    required String pDataProvider,
+    Filter? pFilter,
+    FilterCondition? pFilterCondition,
+    bool asyncErrorHandling = true,
+  })
+```
+
+## Select a record
+```dart
+Future<void> selectRecord({
+    required String pDataProvider,
+    required Filter pFilter,
+    String? pSelectedColumn,
+    bool pReload = false,
+    bool pFetch = false,
+    bool asyncErrorHandling = true,
+  })
+```
+## Delete a record
+If no rowIndex is provided, then either a _Filter_ or a _FilterCondition_ needs to be provided. The easiest solution is creating a _Filter_ with the primary key columns and their values. Both types of filter must uniquely identify the record on the server.
+
+```dart
+Future<void> deleteRecord({
+    required String pDataProvider,
+    Filter? pFilter,
+    FilterCondition? pFilterCondition,
+    int? pRowIndex,
+    bool asyncErrorHandling = true,
+  }) 
+```
+
+**Example**
+
+```dart
+DataBook.deleteRecord(pDataProvider: pDataProvider, pFilter: Filter(columnNames: ["ID"], values: [0]));
+```
+## Insert a record
+Inserts a record to the data.
+
+```dart
+Future<void> insertRecord({
+    required String pDataProvider,
+    bool asyncErrorHandling = true,
+  })
+```
+## Update a record
+Updates values of a record.
+
+Either a _Filter_ or a _FilterCondition_ needs to be provided. The easiest solution is creating a _Filter_ with the primary key columns and their values. Both types of filter must uniquely identify the record on the server.
+
+```dart
+Future<void> updateRecord({
+    required String pDataProvider,
+    required List<String> pColumnNames,
+    required List<dynamic> pValues,
+    Filter? pFilter,
+    FilterCondition? pFilterCondition,
+    bool asyncErrorHandling = true,
+  })
 ```
