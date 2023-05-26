@@ -185,6 +185,10 @@ and production mode.
 | buildDate   | String or Epoch Milliseconds |    -    | The build date string that is shown in the settings page.           |
 | buildNumber |             int              |    -    | The build number that is shown in the settings page.                |
 
+Example of a version config visible in the settings:
+
+<img src="https://github.com/sibvisions/flutter_jvx/assets/39010966/8d76ffda-77e8-4cbd-a087-54a10cf88b96" alt="grafik" width="300"/>
+
 ### Offline Config
 
 | Property         | Type | Default | Description                                                                      |
