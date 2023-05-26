@@ -24,6 +24,46 @@ MenuMode getMenuMode(MenuMode pCurrentMode) {
 }
 ```
 
+# How to register a custom screen
+```dart
+void registerScreen(CustomScreen customScreen, {CustomMenuItem? menuItem})
+```
+
+Registers a Custom Screen, which either replaces an existing screen or adds a new one. 
+Should be put into the constructor of the App Manager.
+
+Although it is recommended to provide your own menu item via `menuItem`,
+especially when creating a new screen or replacing a screen in offline mode,
+there are ways to evade a missing menu item:
+
+* In case of a replacing screen and the screen is only shown online,
+  the menu item provided by the original screen is being used.
+* Otherwise, a menu item is constructed using the values from `customScreen`.
+
+A `menuItem` is required when registering an offline screen (`CustomScreen.offline`).
+
+```dart
+static const String HELLO_ID = "Hello";
+```
+
+```dart
+registerScreen(
+  CustomScreen(
+    key: HELLO_ID,
+    sendOpenScreenRequests: false,
+    screenTitle: "Hello",
+    screenBuilder: (context, screen) => const HelloCustomWidget(),
+  ),
+  menuItem: CustomMenuItem(
+    label: "Hello",
+    group: "Example",
+    // Shortcut for Font Awesome Icons
+    faIcon: FontAwesomeIcons.star,
+  ),
+);
+```
+
+
 # Add or remove menu items 
 ```dart
 void modifyMenuModel(MenuModel pMenuModel)
