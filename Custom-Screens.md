@@ -7,25 +7,6 @@ rest of the app.
 # How to register a custom screen
 See [here](https://github.com/sibvisions/flutter_jvx/wiki/App-Manager#how-to-register-a-custom-screen).
 
-## Screen properties
-
-| Property               | Description                                                                                 |
-|------------------------|---------------------------------------------------------------------------------------------|
-| key                    | Unique ID used to identify and possibly replace a screen.                                   |
-| sendOpenScreenRequests | (ShowOnline `true` must be true) Whether this screen should send open screen requests to the server. (Does not send request while in offline mode.) |
-| screenTitle            | Title displayed in the AppBar when this screen is active.                                   |
-| screenBuilder          | If provided, the builder is used to wrap or replace the original screen.                    |
-
-## Menu item properties
-
-| Property         | Description                                                          |
-|------------------|----------------------------------------------------------------------|
-| label            | The label text of the menu item.                                     |
-| alternativeLabel | An alternative, mostly shorter, version of the label. Will be shown in the default sidemenus. If not provided, uses label instead.|
-| group            | The group name under which this item should appear.                  |
-| faIcon           | Shortcut to provide a FontAwesome Icon without using `imageBuilder`. |
-| imageBuilder     | Builder for custom icons.                                            |
-
 # Data Subscriptions
 Used to subscribe to data changes in [IUiService]. 
 
