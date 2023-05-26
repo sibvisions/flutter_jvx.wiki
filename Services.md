@@ -27,7 +27,7 @@ App.getApp(String id, {bool forceIfMissing = false})
 
 ## User settings
 
-Every property getter will return a `ValueListenable`, this can be used to listen for updates.
+Every property getter will return a _ValueListenable_, this can be used to listen for updates.
 If listening to a value is not needed, it can simple be accessed by calling `.value` on the Listenable.
 
 All property setters are async as the underlying persistence-platform is async.
@@ -44,7 +44,7 @@ ConfigController().updateThemePreference(ThemeMode.dark);
 ```
 
 ## App properties
-App properties are the opposite of global properties and are affected by the app that is currently running. An example is the app name. Depending on which app is currently running, these values change.
+App properties are the opposite of global properties and are changed depending on the app that is currently running. An example is the app name. 
 
 **Example**
 ```dart
@@ -69,7 +69,7 @@ Allows to retrieve an instance of the FileManager to access saved files of the c
 ```dart
 String getPlatformLocale()
 ```
-Retrieves the current platform locale. The framwork usually already handles the locale .
+Retrieves the current platform locale. The framework usually already handles the locale .
 
 ## Time Zone
 
@@ -83,8 +83,8 @@ Similar to `getPlatformLocale`, retrieves the current platform timezone.
 AppConfig? getAppConfig()
 ```
 
-Retrieves the original config of the framework app. This contains stale values and do not represent the current active configuration.
-*This is not the configuration of a running JVx app!*
+Retrieves the original config of the framework app. This can contain stale values and does not represent the current active configuration.
+*This is not the configuration of a running JVx app! For this, see [here!](#access-config-of-any-app)*
 
 To learn more about configuration loading, head over to [Configuration](Configuration).
 
