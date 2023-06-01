@@ -156,6 +156,7 @@ Future<void> filterRecords({
 ```
 
 **Example**
+
 Filters a databook to only show records which have the value `1969` in the column `BIRTHYEAR`.
 
 ```dart
