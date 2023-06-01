@@ -143,8 +143,8 @@ The DataBook class exposes several static methods that help you manipulate data 
 ## Property: asyncErrorHandling 
 This property is added to these static methods. Default is `true`. If true, errors are handled and an error dialog is shown. If false, throws the errors directly.
 
-## Filter the data provider
-If you want to filter the data provider.
+## Filter the databook
+If you want to filter the data provider. Either filter or filterCondition must be provided, but never both.
 
 ```dart
 Future<void> filterRecords({
@@ -155,19 +155,37 @@ Future<void> filterRecords({
   })
 ```
 
-## Select a record
+## Select/Deselect a record
+Selects the first record which fulfills the filter. A column can be optionally selected.
+
 ```dart
-Future<void> selectRecord({
+static Future<void> selectRecord({
     required String pDataProvider,
     required Filter pFilter,
-    String? pSelectedColumn,
-    bool pReload = false,
-    bool pFetch = false,
+    String? pColumn,
     bool asyncErrorHandling = true,
   })
 ```
+
+**Example**
+
+```dart
+DataBook.selectRecord(pDataProvider: pDataProvider, pFilter: Filter(columnNames: ["ID"], values: [0]));
+```
+
+
+To deselect any record, `.deselectRecord` is to be used.
+
+```dart
+static Future<void> deselectRecord({
+    required String pDataProvider,
+    bool asyncErrorHandling = true,
+  })
+```
+
 ## Delete a record
-If no rowIndex is provided, then either a _Filter_ or a _FilterCondition_ needs to be provided. The easiest solution is creating a _Filter_ with the primary key columns and their values. Both types of filter must uniquely identify the record on the server.
+Deletes the first record which fulfills the provided filter.
+If no filter is provided, the currently selected record will be deleted.
 
 ```dart
 Future<void> deleteRecord({
@@ -194,17 +212,23 @@ Future<void> insertRecord({
   })
 ```
 ## Update a record
-Updates values of a record.
+Updates the first record, which fulfills the provided filter, with the new column/value pairs.
+If no filter is provided, the currently selected record will be updated instead.
 
-Either a _Filter_ or a _FilterCondition_ needs to be provided. The easiest solution is creating a _Filter_ with the primary key columns and their values. Both types of filter must uniquely identify the record on the server.
+The values and columns must be in the same order.
 
 ```dart
-Future<void> updateRecord({
+static Future<void> updateRecord({
     required String pDataProvider,
     required List<String> pColumnNames,
     required List<dynamic> pValues,
     Filter? pFilter,
-    FilterCondition? pFilterCondition,
     bool asyncErrorHandling = true,
   })
+```
+
+**Example**
+
+```dart
+DataBook.updateRecord(pDataProvider: pDataProvider, pFilter: Filter(columnNames: ["ID"], pColumnNames: ["Name"], pValues: ["Testname"]);
 ```
