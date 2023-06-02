@@ -1,4 +1,4 @@
-[[_TOC_]]
+[_TOC_]
 
 Welcome to the official developer documentation of Flutter for JVx applications. It's a powerful
 client designed for developers looking to build cross-platform applications based on the popular
