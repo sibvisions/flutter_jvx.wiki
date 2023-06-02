@@ -144,7 +144,7 @@ The DataBook class exposes several static methods that help you manipulate data 
 This property is added to these static methods. Default is `true`. If true, errors are handled and an error dialog is shown. If false, throws the errors directly.
 
 ## Filter the databook
-Either filter or filterCondition must be provided, but never both. Filters the databook according to the provided filter. 
+Either filter or filterCondition must be provided, but never both. None of both resets the filter and "unfilters" the databook. Filters the databook according to the provided filter. 
 
 ```dart
 Future<void> filterRecords({
@@ -162,7 +162,6 @@ Filters a databook to only show records which have the value `1969` in the colum
 ```dart
 DataBook.filterRecords(pDataProvider: pDataProvider, pFilter: Filter(columnNames: ["BIRTHYEAR"], values: [1969]));
 ```
-
 
 ## Select/Deselect a record
 Selects the first record which fulfills the filter. A column can be optionally selected.
