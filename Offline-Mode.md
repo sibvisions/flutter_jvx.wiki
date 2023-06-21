@@ -117,6 +117,16 @@ To prevent accidental discarding of changes, a follow-up question will appear.
 
 ![grafik](https://github.com/sibvisions/flutter_jvx/assets/72435900/bafa3d21-b826-4efa-b9b6-99e7c5a18c28)
 
+## Order of DataBook-synchronization
+
+DataBooks can't just be synchronized in any order, as this would could result in foreign key constraint exceptions. Like inserting a record in a DataBook that references another record that has yet to be written in the referenced DataBook. Therefore DataBooks get sorted by their master references. First are all DataBooks with no master reference, then all DataBooks with only one master reference above them, then those with 2 master reference DataBooks above them (Meaning that their master reference DataBook has a master reference) and so on and so on.
+
+Once all DataBooks are sorted, the records get synchronized. The actions themselves [insert/update/delete] are ordered too.
+
+1.) Inserts all records per DataBook in the order previously established.
+2.) Updates all records per DataBook in the order previously established.
+3.) Deletes all records per DataBook, but in the **reverse** order previously established.
+
 ## Synchronization of erroneous data
 
 The synchronization will, should any incompatibilities emerge (e.g. a new unique constraint on a
@@ -136,6 +146,7 @@ Any changes to already synchronized items will of course be synchronized at the 
     - A dialog with a progress bar gets opened.
     - Locks the phone, so it can't go to sleep.
 2. Synchronizing Data
+    - Sorts the DataBooks according to their master references.
     - Sends all the changes of the tables to the server in the following order:
         - Inserts
         - Updates
