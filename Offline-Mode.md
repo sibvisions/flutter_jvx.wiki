@@ -121,11 +121,11 @@ To prevent accidental discarding of changes, a follow-up question will appear.
 ## Synchronization of erroneous data
 
 The synchronization will, should any incompatibilities emerge (e.g. a new unique constraint on a
-column on the server which didn't exist when going offline), skip over incompatible rows instead of
+column on the server which didn't exist when going offline), skip over incompatible records instead of
 halting/terminating the entire process. Afterwards, a summary will be shown, and the device will be
 left in offline mode.
 
-All successfully synchronized data rows will be excluded from further synchronization attempts.
+All successfully synchronized records will be excluded from further synchronization attempts.
 Any changes to already synchronized items will of course be synchronized at the next attempt.
 
 ## Under the hood
@@ -141,14 +141,14 @@ Any changes to already synchronized items will of course be synchronized at the 
         - Inserts
         - Updates
         - Deletes
-    - Separately counts successfully and failed rows to display in a summary.
+    - Separately counts successfully and failed records to display in a summary.
 3. After Synchronizing
-    - If any rows were successful or failed, shows a summary in the progress dialog.
-    - If no rows were needed to be synchronized, closes the dialog.
+    - If any records were successful or failed, shows a summary in the progress dialog.
+    - If no records were needed to be synchronized, closes the dialog.
 4. If any row failed
     - Switches back to the offline repository.
     - Stays in offline mode and ends here.
-5. If all rows were a success
+5. If all records were a success
     - Deletes all tables created for this application in the database and closes it.
     - Clears out all the data currently in memory.
     - Closes the screen on the server.
@@ -156,7 +156,7 @@ Any changes to already synchronized items will of course be synchronized at the 
 6. Any other error during execution of the synchronization
     - Will stay in offline mode.
     - No data will be deleted.
-    - On the next re-sync, every completely synced databook (Even with failed rows), will not be
+    - On the next re-sync, every completely synced databook (Even with failed records), will not be
       synced again, only if new changes have occurred.
     - Opens a dialog stating that there has been an error, with the option of immediately retrying
       the synchronization.
