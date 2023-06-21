@@ -144,7 +144,7 @@ Any changes to already synchronized items will of course be synchronized at the 
 3. After Synchronizing
     - If any records were successful or failed, shows a summary in the progress dialog.
     - If no records were needed to be synchronized, closes the dialog.
-4. If any row failed
+4. If any record failed
     - Switches back to the offline repository.
     - Stays in offline mode and ends here.
 5. If all records were a success
