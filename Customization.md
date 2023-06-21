@@ -41,7 +41,7 @@ class ExampleSplash extends StatelessWidget {
           ),
           Center(
             child: Text(
-              ConfigController().title.value ?? "Title",
+              IConfigService().title.value ?? "Title",
               style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold),
             ),
           ),

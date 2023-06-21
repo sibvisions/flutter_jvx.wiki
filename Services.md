@@ -45,9 +45,9 @@ regardless of what app is running. An example is the current theme mode of eithe
 
 ```dart
 // Getter
-ConfigController().themePreference.value;
+IConfigService().themePreference.value;
 // Setter
-ConfigController().updateThemePreference(ThemeMode.dark);
+IConfigService().updateThemePreference(ThemeMode.dark);
 ```
 
 ## App properties
@@ -59,9 +59,9 @@ currently running. An example is the app name.
 
 ```dart
 // Getter
-ConfigController().appName.value;
+IConfigService().appName.value;
 // Setter
-ConfigController().updateAppName("newName");
+IConfigService().updateAppName("newName");
 ```
 
 ## ConfigHandler
