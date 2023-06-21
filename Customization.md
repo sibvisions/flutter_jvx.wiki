@@ -1,8 +1,6 @@
 # Customize app experience
 
-In this section, we will cover customizing the app experience by implementing custom widgets for the
-splash screen and login screen. Through these customizations, developers can create visually
-appealing and personalized experiences for their users.
+In this section, we will cover customizing the app experience by implementing custom widgets. Through these customizations, developers can create visually appealing and personalized experiences for their users.
 
 ## Splash
 
