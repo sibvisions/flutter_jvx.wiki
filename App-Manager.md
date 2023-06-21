@@ -249,6 +249,22 @@ Future<Response> handleResponse(ApiRequest request, Response originalResponse, F
 }
 ```
 
+# Application Parameters - Modify, Change
+```dart
+void updateApplicationParameters(ApplicationParameters pApplicationParameters)
+```
+
+Can be used to override some parameters the server sends on startup.
+
+**Example**
+
+```dart
+  void modifyApplicationParameters(ApplicationParameters pApplicationParameters) {
+    pApplicationParameters.applicationTitleName = "My App";
+    pApplicationParameters.applicationTitleWeb = "My App";
+  }
+```
+
 # Callback immediately before startup
 
 ```dart
