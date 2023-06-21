@@ -62,7 +62,7 @@ class ExampleSplash extends StatelessWidget {
 
 To incorporate a native splash (this is the one shown at the startup of the Android/iOS App), you
 can configure it manually or use a package like this (recommended):
-https://pub.dev/packages/flutter_native_splash
+https://pub.dev/packages/flutter_native_splash.
 
 ## Login
 
