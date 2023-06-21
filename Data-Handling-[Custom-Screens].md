@@ -64,14 +64,14 @@ A _DataSubscription_ defines in what way you want to be subscribed to a data pro
 |---------------------------|:--------:|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | subbedObj                 |    X     | Reference to creator of this subscription.                                                                                                                                                                  |
 | dataProvider              |    X     | Data provider from which data will be fetched.                                                                                                                                                              |
-| onSelectedRecord          |    O     | Will be called when the selected row changes. If the selected row is not yet fetched, returns null.                                                                                                         |
+| onSelectedRecord          |    O     | Will be called when the selected record changes. If the selected record is not yet fetched, returns null.                                                                                                         |
 | onDataChunk               |    O     | Will be called when the data in the subscribed range changes.                                                                                                                                               |
 | dataColumns               |    O     | Which columns to subscribe to. If null, all will be retrieved. Works for both onDataChunk and onSelectedRecord. The order of this list is important, as it will be used to determine the order of the data. |
 | from                      |    O     | Index from which data will be fetched. Must be >= 0 if onDataChunk is not null.                                                                                                                             |
 | to                        |    O     | Index to which data will be fetched. If null or -1 - will return all data from provider and fetches all if necessary.                                                                                       |
 | onMetaData                |    O     | Will be called if the meta data changes.                                                                                                                                                                    |
 | onDataToDisplayMapChanged |    O     | Will be called if data maps of referenced data books are changed.                                                                                                                                           |
-| onReload                  |    O     | Called with the selected row index of the data provider when it has been reloaded by the server. The return value of this function then acts as the new `to` of this subscription.                          |
+| onReload                  |    O     | Called with the selected records index of the data provider when it has been reloaded by the server. The return value of this function then acts as the new `to` of this subscription.                          |
 | onPage                    |    O     | Will be called when a data page is reloaded.                                                                                                                                                                |
 
 ### Object: DataRecord
@@ -85,7 +85,7 @@ Null if no record is selected or if the selected record is not fetched.
 | index             | Index of this record.                                               |
 | selectedColumn    | The name of the selected column.                                    |
 | columnDefinitions | Info about the columns.                                             |
-| values            | Values of this row, order corresponds to order of ColumnDefinitions |
+| values            | Values of this record, order corresponds to order of ColumnDefinitions |
 
 You can then use `dataRecord?.values` to retrieve the data.
 
