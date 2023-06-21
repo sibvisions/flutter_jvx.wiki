@@ -107,6 +107,53 @@ class ExampleLogin extends ModernLogin {
 }
 ```
 
+## Menu
+
+You can also customize the menu visible in the home page by providing a builder in
+the `FlutterUI` constructor:
+
+```dart
+FlutterUI(
+    // ...
+    menuBuilder: (context, key, mode, menuModel, onClick, grouped, sticky, groupOnlyOnMultiple) =>
+        ExampleMenu(key: key, menuModel, onClick),
+)
+```
+
+When `null` is returned in the `menuBuilder`, it automatically falls back to the default menu.
+
+| Parameter             | Description                                                                   |
+|-----------------------|-------------------------------------------------------------------------------|
+| `key`                 | In most cases, a `PageStorageKey` to save the scroll position of your menu.   |
+| `mode`                | The mode that was sent by the server.                                         |
+| `menuModel`           | Contains the final menu items which should be displayed.                      |
+| `onClick`             | Callback to be executed when a menu item is pressed.                          |
+| `grouped`             | Controls whether the items should be grouped by their respective groups.      |
+| `sticky`              | Controls whether the group headers should be sticky during scrolling.         |
+| `groupOnlyOnMultiple` | Controls whether groups should only be shown if there is more than one group. |
+
+You can either provide your own custom widget or use one of our existing menu implementations and
+customize it to your needs.
+
+```dart
+class ExampleMenu extends StatelessWidget {
+  const ExampleMenu(this.menuModel, this.onClick, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GridMenu(
+      menuModel: menuModel,
+      onClick: onClick,
+      grouped: true,
+      sticky: true,
+      groupOnlyOnMultiple: false,
+      mainAxisSpacing: 10,
+      crossAxisSpacing: 10,
+    );
+  }
+}
+```
+
 ## App Overview Background
 
 The `backgroundBuilder` allows providing a custom background for the AppOverview:
