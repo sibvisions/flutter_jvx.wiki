@@ -101,7 +101,6 @@ void main() {
 
 The detected app configurations are applied on top of each other in the following order:
 
-* The default config.
 * `appConfig` from the `FlutterUI` constructor.
 * `app.conf.json` file from assets.
 * `dev.conf.json` file from assets. **(Optional and not recommended for production)**
