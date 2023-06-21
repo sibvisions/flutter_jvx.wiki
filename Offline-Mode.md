@@ -123,9 +123,9 @@ DataBooks can't just be synchronized in any order, as this would could result in
 
 Once all DataBooks are sorted, the records get synchronized. The actions themselves [insert/update/delete] are ordered too.
 
-1.) Inserts all records per DataBook in the order previously established.
-2.) Updates all records per DataBook in the order previously established.
-3.) Deletes all records per DataBook, but in the **reverse** order previously established.
+1. Inserts all records per DataBook in the order previously established.
+2. Updates all records per DataBook in the order previously established.
+3. Deletes all records per DataBook, but in the **reverse** order previously established.
 
 ## Synchronization of erroneous data
 
