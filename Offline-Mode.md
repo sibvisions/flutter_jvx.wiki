@@ -47,14 +47,13 @@ screen "Sync" at the time of going offline. It is not allowed to access data pro
 past. As communication with the server is cut and the data provider has not been downloaded while
 going offline.
 
-| Screen Name | Custom | Online | Offline | Sends Requests | Open Data Provider Server-side | Can
-access data provider Online/Offline |
-|--|--|--|--|--|--|--|
-|Sync| No | Yes | No | Yes | A, B, C | A, B, C / none |
-|Online| Yes | Yes | No | Yes | D | D / none |
-|Online w/o Send| Yes | Yes | No | No | D | none / none |
-|Offline| Yes | No | Yes | No | none | none / A, B, C |
-|On/Off| Yes | Yes | Yes | Yes | E | E / A, B, C |
+| Screen Name     | Custom | Online | Offline | Sends Requests | Open Data Provider Server-side | Can access data provider Online/Offline |
+|-----------------|--------|--------|---------|----------------|--------------------------------|-----------------------------------------|
+| Sync            | No     | Yes    | No      | Yes            | A, B, C                        | A, B, C / none                          |
+| Online          | Yes    | Yes    | No      | Yes            | D                              | D / none                                |
+| Online w/o Send | Yes    | Yes    | No      | No             | D                              | none / none                             |
+| Offline         | Yes    | No     | Yes     | No             | none                           | none / A, B, C                          |
+| On/Off          | Yes    | Yes    | Yes     | Yes            | E                              | E / A, B, C                             |
 
 # Going offline
 
@@ -121,9 +120,9 @@ To prevent accidental discarding of changes, a follow-up question will appear.
 ## Synchronization of erroneous data
 
 The synchronization will, should any incompatibilities emerge (e.g. a new unique constraint on a
-column on the server which didn't exist when going offline), skip over incompatible records instead of
-halting/terminating the entire process. Afterwards, a summary will be shown, and the device will be
-left in offline mode.
+column on the server which didn't exist when going offline), skip over incompatible records instead
+of halting/terminating the entire process. Afterwards, a summary will be shown, and the device will
+be left in offline mode.
 
 All successfully synchronized records will be excluded from further synchronization attempts.
 Any changes to already synchronized items will of course be synchronized at the next attempt.
