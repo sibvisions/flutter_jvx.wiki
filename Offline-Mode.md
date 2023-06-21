@@ -96,7 +96,7 @@ application to offline mode.
     - The synchronization screen gets closed on the server and locally deleted.
     - An exit command is sent to the server and prepare for offline functionality.
     - Replaces the online repository with the offline one.
-        - Stops the online API repository to prevent further communication with the server.
+        - Stops the online repository to prevent further communication with the server.
     - The menu model, used for displaying menus, is cleared to reflect the offline state.
     - The progress dialog is closed, ensuring a clean user interface.
 
