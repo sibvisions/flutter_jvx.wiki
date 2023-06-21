@@ -44,7 +44,7 @@ registerScreen(
 );
 ```
 
-## Screen properties
+## CustomScreen properties
 
 | Property               | Description                                                                                                                                         |
 |------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -53,7 +53,7 @@ registerScreen(
 | screenTitle            | Title displayed in the AppBar when this screen is active.                                                                                           |
 | screenBuilder          | If provided, the builder is used to wrap or replace the original screen.                                                                            |
 
-## Menu item properties
+## CustomMenuItem properties
 
 | Property         | Description                                                                                                                         |
 |------------------|-------------------------------------------------------------------------------------------------------------------------------------|
