@@ -1,5 +1,5 @@
 This section will explore the App Manager, a powerful class that allows developers to
-customize the behavior of this framework. Using the App Manager allows overriding various internal
+customize the behavior of the application. Using the App Manager allows overriding various internal
 app behaviors and hook onto certain actions the app is currently undertaking.
 
 [Example AppManager](https://github.com/sibvisions/flutter_jvx.example/blob/main/lib/screen_manager.dart)
