@@ -147,7 +147,7 @@ Any changes to already synchronized items will of course be synchronized at the 
     - Locks the phone, so it can't go to sleep.
 2. Synchronizing Data
     - Sorts the DataBooks according to their master references.
-    - Sends all the changes of the tables to the server in the following order:
+    - Sends all the changes of the DataBooks to the server in the following order:
         - Inserts
         - Updates
         - Deletes
@@ -166,9 +166,14 @@ Any changes to already synchronized items will of course be synchronized at the 
 6. Any other error during execution of the synchronization
     - Will stay in offline mode.
     - No data will be deleted.
-    - On the next re-sync, every completely synced databook (Even with failed records), will not be
+    - On the next re-sync, every completely synced DataBook (Even with failed records), will not be
       synced again, only if new changes have occurred.
     - Opens a dialog stating that there has been an error, with the option of immediately retrying
       the synchronization.
 
 ![grafik](https://github.com/sibvisions/flutter_jvx/assets/72435900/c508277e-f674-43da-991c-f472737ef9b1)
+
+# Glossar
+* Online repository: The class that handles requests and knows where to send them to the server. The intermediate between server and client requests.
+* Offline repository: The class that also handles requests but does not forward them to a server, instead knows how to process requests locally.
+* Master reference: They represent 1:n or n:m relationships. The master reference represents the databook holding entries which are referenced by their respective details. E.g. A "Person" DataBook and a "Car" DataBook. If every car has one owner, then the "Person" DataBook would be the master reference of the "Car" DataBook. If every car has multiple passengers, then the "Car" DataBook would be the master reference of the "Person" DataBook
