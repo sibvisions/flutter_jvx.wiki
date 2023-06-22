@@ -25,9 +25,7 @@ DataBook.subscribeToDataBook(DataSubscription pDataSubscription);
 ```
 
 Every component/widget that should get notified about relevant changes to a data provider must be
-subscribed. The first requirement is that the widget is a StatefulWidget to hold the data.
-Furthermore, stateful widgets know when they are created and when they are disposed of. (initState &
-dispose) Functions you must use to subscribe/unsubscribe these subscriptions.
+subscribed. Should any data change, the relevant callback functions are called with the data that has changed. It is recommended to handle subscriptions in stateful widgets, as these widget know when they are created and disposed of, making these functions ideal to initiate a subscription and dispose of it.
 
 In your `State.initState()` method register your state to receive data updates.
 
