@@ -21,7 +21,7 @@ static const String COLUMN_NAME_PHONE = "PHONE";
 
 ## How to receive data
 ```dart
-IUiService().registerDataSubscription(DataSubscription());
+DataBook.subscribeToDataBook(DataSubscription pDataSubscription);
 ```
 
 Every component/widget that should get notified about relevant changes to a data provider must be
