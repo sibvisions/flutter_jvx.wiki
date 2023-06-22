@@ -56,6 +56,8 @@ class ExampleSplash extends StatelessWidget {
 }
 ```
 
+https://github.com/sibvisions/flutter_jvx.example/blob/main/lib/customization/splash.dart
+
 ### Native splash
 
 To incorporate a native splash (this is the one shown at the startup of the Android/iOS App), you
@@ -105,6 +107,8 @@ class ExampleLogin extends ModernLogin {
 }
 ```
 
+https://github.com/sibvisions/flutter_jvx.example/blob/main/lib/customization/login.dart
+
 ## Menu
 
 You can also customize the menu visible in the home page by providing a builder in
@@ -151,6 +155,8 @@ class ExampleMenu extends StatelessWidget {
   }
 }
 ```
+
+https://github.com/sibvisions/flutter_jvx.example/blob/main/lib/customization/menu.dart
 
 ## App Overview Background
 
