@@ -55,11 +55,11 @@ flutter pub run flutter_native_splash:create
    git push origin v2.X.X
    ```
 
-### Build
+## Build Flutter JVx
 
-```sh
-creator/build.(sh/cmd) start.complete
-```
+Build with our build script: https://doc.sibvisions.com/flutterui/build_release
+
+Build directly via Flutter tools: https://docs.flutter.dev/testing/build-modes
 
 ## Generate docs
 
