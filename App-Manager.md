@@ -93,7 +93,7 @@ registerScreen(
 		componentName: "Con-CG_NT_contacts",
 		componentBuilder: (context, model) => const CoCustomComponentWidget(),
 		preferredSize: const Size(300, 300),
-		maxSize: const Size(100, 100),
+		maxSize: const Size(400, 400),
 		minSize: const Size(50, 50),
 	  )
 	],
