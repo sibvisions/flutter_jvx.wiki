@@ -27,6 +27,8 @@ A `menuItem` is required when registering an offline screen (`CustomScreen.offli
 static const String HELLO_ID = "Hello";
 ```
 
+**[Example](https://github.com/sibvisions/flutter_jvx.example/blob/main/lib/screen_manager.dart#L40-L57)**
+
 ```dart
 registerScreen(
   CustomScreen(
