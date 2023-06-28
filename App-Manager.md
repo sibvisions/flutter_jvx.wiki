@@ -52,6 +52,9 @@ registerScreen(
 | sendOpenScreenRequests | (ShowOnline `true` must be true) Whether this screen should send open screen requests to the server. (Does not send request while in offline mode.) |
 | screenTitle            | Title displayed in the AppBar when this screen is active.                                                                                           |
 | screenBuilder          | If provided, the builder is used to wrap or replace the original screen.                                                                            |
+| headerBuilder          | If provided, the builder is used to provide a custom header for this screen. The custom header is added between the AppBar and the screen. |
+| footerBuilder          | If provided, the builder is used to provide a custom footer for this screen. The custom footer is added below the screen.|
+| replaceComponents      | A list of custom components that replace already existing components inside the screen. |
 
 ## CustomMenuItem properties
 
@@ -62,6 +65,56 @@ registerScreen(
 | group            | The group name under which this item should appear.                                                                                 |
 | faIcon           | Shortcut to provide a FontAwesome Icon without using `imageBuilder`.                                                                |
 | imageBuilder     | Builder for custom icons.                                                                                                           |
+
+## Replace components with custom components
+Additionally to replacing entire screens, it is possible to replace components in a screen. When registering a screen, the property `replaceComponents` takes a list of `CustomComponent`
+
+**CustomComponent properties**
+
+| Property         | Description                                                                                                                         |
+|------------------|-------------------------------------------------------------------------------------------------------------------------------------|
+| componentName    | The name of the replacing component. |
+| componentBuilder | The builder returning the custom widget. This builder provides the `BuildContext` and the `FlComponentModel` of the replaced component.         |
+| minSize          | The minimum size this component. If not set, uses the one provided by the model of the original component.                                                                                 |
+| maxSize          | The maximum size this component. If not set, uses the one provided by the model of the original component.                                                                         |
+| preferredSize    | The preferred size this component. If not set, uses the one provided by the model of the original component.    
+
+This is the size that is used in the layout.
+If not set, the component will be asked for its intrinsic height.
+Therefore the uppermost widget in the custom component should either support having its intrinsic height asked,
+or set this property.
+For example, a LayoutBuilder can not be asked for its intrinsic height, therefore this property must be set.                                                                                                       |
+
+**[Example](https://github.com/sibvisions/flutter_jvx.example/blob/main/lib/screen_manager.dart#L106-L131)**
+
+```dart
+registerScreen(
+  CustomScreen.online(
+	key: CONTACTS_COMP_ID,
+	screenTitle: "Custom Contacts",
+	replaceComponents: [
+	  CustomComponent(
+		componentName: "Con-CG_NT_contacts",
+		componentBuilder: (context, model) => const CoCustomComponentWidget(),
+		preferredSize: const Size(300, 300),
+		maxSize: const Size(100, 100),
+		minSize: const Size(50, 50),
+	  )
+	],
+	headerBuilder: (context) => const CustomHeaderAndFooterWidget(
+	  text: "This is a custom header",
+	),
+	footerBuilder: (context) => const CustomHeaderAndFooterWidget(
+	  text: "This is a custom footer",
+	),
+  ),
+  menuItem: CustomMenuItem(
+	label: "Contacts",
+	group: "Example",
+	faIcon: FontAwesomeIcons.userLarge,
+  ),
+);
+```
 
 # Change the main menu style
 
