@@ -69,7 +69,7 @@ registerScreen(
 | imageBuilder     | Builder for custom icons.                                                                                                           |
 
 ## Replace components with custom components
-Additionally to replacing entire screens, it is possible to replace components in a screen. When registering a screen, the property `replaceComponents` takes a list of `CustomComponent`
+Additionally to replacing entire screens, it is possible to replace individual components in a screen. When registering a screen, the property `replaceComponents` takes a list of `CustomComponent`. To identify which component to replace, the unique name of the component must be set. 
 
 **CustomComponent properties**
 
