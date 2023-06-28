@@ -77,10 +77,7 @@ Additionally to replacing entire screens, it is possible to replace components i
 | componentBuilder | The builder returning the custom widget. This builder provides the `BuildContext` and the `FlComponentModel` of the replaced component.         |
 | minSize          | The minimum size this component. If not set, uses the one provided by the model of the original component.                                                                                 |
 | maxSize          | The maximum size this component. If not set, uses the one provided by the model of the original component.                                                                         |
-| preferredSize    | The preferred size this component. If not set, uses the one provided by the model of the original component.    
-If not set, neither by this property nor by the model of the original component, the widget will be asked for its intrinsic height.
-Therefore the uppermost widget in the custom component should either support having its intrinsic height asked,
-or set this property. For example, a LayoutBuilder can not be asked for its intrinsic height, therefore this property must be set.                                                                                                       |
+| preferredSize    | The preferred size this component. If not set, uses the one provided by the model of the original component. If not set, neither by this property nor by the model of the original component, the widget will be asked for its intrinsic height. Therefore the uppermost widget in the custom component should either support having its intrinsic height asked, or set this property. For example, a LayoutBuilder can not be asked for its intrinsic height, therefore this property must be set. |
 
 **[Example](https://github.com/sibvisions/flutter_jvx.example/blob/main/lib/screen_manager.dart#L106-L131)**
 
