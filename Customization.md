@@ -96,7 +96,7 @@ class ExampleLogin extends ModernLogin {
           ),
           const Padding(padding: EdgeInsets.symmetric(vertical: 5)),
           TextButton(
-            onPressed: () => IUiService().routeToLogin(mode: LoginMode.Manual),
+            onPressed: () => LoginPage.changeMode(mode: LoginMode.Manual),
             child: Text(FlutterUI.translate("Back")),
           )
         ],
@@ -108,6 +108,53 @@ class ExampleLogin extends ModernLogin {
 ```
 
 https://github.com/sibvisions/flutter_jvx.example/blob/main/lib/customization/login.dart
+
+### Custom API
+
+To use common login functions, call their respective methods in [`LoginPage`](https://github.com/sibvisions/flutter_jvx/blob/main/lib/src/mask/login/login_page.dart).
+
+#### changeMode
+
+Changes the current login mode, useful to return to the `Manual` card.
+
+##### LoginModes
+
+* Manual (default)
+* ChangePassword
+* ChangeOneTimePassword
+* LostPassword
+* Automatic
+* MFTextInput
+* MFWait
+* MFURL
+
+#### doLogin
+
+Handles the default login.
+
+#### doMFALogin
+
+Handles an MFA login.
+
+#### openMFAURL
+
+Opens a web view to display the MFA url.
+
+#### cancelLogin
+
+Cancels the login and sends the server a CancelLoginCommand.
+
+#### doResetPassword
+
+Handles a password reset.
+
+#### doChangePassword
+
+Handles a password change, displays a message view when the user is logged in or changes the login card in case the login page is displayed.
+
+#### doChangePasswordOTP
+
+Similar to `doChangePassword` but with a one-time-password.
 
 ## Menu
 
