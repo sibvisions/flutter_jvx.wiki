@@ -202,25 +202,6 @@ This will work even in the web-frame, which usually has the settings as a drawer
 side of the menu. So only if you explicitly want to route to the settings page, should you do so
 with this function in the web.
 
-## Routing to the login page
-
-```dart
-void routeToLogin({LoginMode? mode, Map<String, dynamic>? pLoginProps})
-```
-
-Routes the user to the login page. Clears the routing history!
-
-**Acceptable LoginMode values**
-
-* Manual
-* ChangePassword
-* ChangeOneTimePassword
-* LostPassword
-* Automatic
-* MFTextInput
-* MFWait
-* MFURL
-
 ## Routing to the app overview
 
 ```dart
