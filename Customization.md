@@ -217,3 +217,30 @@ FlutterUI(
     ),
 )
 ```
+
+## WorkScreen
+
+### setParameter
+
+Allows you to set launcher parameter on the server at anytime.
+
+```dart
+WorkScreen.setParameter({
+  "weather.enabled": true,
+  "thunder.enabled": false,
+});
+```
+
+### setScreenParameter
+
+Allows you to set screen parameter for any screen.
+
+```dart
+WorkScreen.setScreenParameter(
+  screenLongName: screenLongName,
+    parameter: {
+      "weather.enabled": true,
+      "thunder.enabled": false,
+    },
+);
+```
