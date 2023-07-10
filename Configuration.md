@@ -160,10 +160,13 @@ and production mode.
 
 ### UI Config
 
-| Property          | Type | Default | Description                                                   |
-|-------------------|:----:|:-------:|---------------------------------------------------------------|
-| showRememberMe    | bool |  false  | Whether a "Remember me?" checkbox is shown in the Login view. |
-| rememberMeChecked | bool |  false  | Whether the "Remember me?" checkbox is checked by default.    |
+| Property               | Type | Default | Description                                                         |
+|------------------------|:----:|:-------:|---------------------------------------------------------------------|
+| hideLanguageSetting    | bool |  false  | Whether the language switch should be visible in Settings page.     |
+| hidePictureSizeSetting | bool |  false  | Whether the picture size switch should be visible in Settings page. |
+| hideThemeSetting       | bool |  false  | Whether the theme mode switch should be visible in Settings page.   |
+| showRememberMe         | bool |  false  | Whether a "Remember me?" checkbox is shown in the Login view.       |
+| rememberMeChecked      | bool |  false  | Whether the "Remember me?" checkbox is checked by default.          |
 
 ### Server Configs
 
