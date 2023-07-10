@@ -39,6 +39,9 @@ Flutter JVx supports different ways to be configured:
     }
   },
   "uiConfig": {
+    "hideLanguageSetting": false,
+    "hidePictureSizeSetting": false,
+    "hideThemeSetting": false,
     "showRememberMe": true,
     "rememberMeChecked": true
   },
