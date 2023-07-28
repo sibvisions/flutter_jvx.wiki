@@ -151,12 +151,16 @@ and production mode.
 
 | Level   | Usage                       |
 |---------|-----------------------------|
-| verbose | Verbose log                 |
+| all     | Logs everything             |
+| trace   | Trace log                   |
 | debug   | Debug log                   |
 | info    | Info log                    |
 | warning | Warning log                 |
 | error   | Error log                   |
-| wtf     | What a terrible failure log |
+| fatal   | Fatal log                   |
+| off     | Logs nothing                |
+
+More information about the logger in use: https://pub.dev/packages/logger
 
 ### UI Config
 
