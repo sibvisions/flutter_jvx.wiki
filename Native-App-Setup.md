@@ -1,0 +1,148 @@
+# Native App Setup
+
+## Add Push Notifications
+
+We use https://pub.dev/packages/push for the native push support.
+
+### Setup Firebase Cloud Messaging (FCM)
+
+#### Short:
+
+* Create Firebase Project and add app to it
+* Download `google-services.json` and put into APK
+* Add Gradle Plugin `com.google.gms.google-services` and classpath
+* Retrieve private key to sign JWT
+
+#### Create Firebase Project
+
+_Note: Google Analytics are not required for Push Notifications!_
+
+Go to https://console.firebase.google.com/ and create a new project, ideally with a similar
+identifier as your app.
+However, note that a single Firebase Project can contain more than one app!
+
+Finally, add your app via its `applicationId` (e.g. `com.sibvisions.flutter_jvx`) to the project.
+
+#### Local app setup
+
+From here on you can go ahead and follow the wizard-like setup guide that is customized to your app
+by Firebase itself and skip to [Authentication](#authentication-with-fcm).
+
+_Hint: Flutter apps often still use the `buildscript` syntax._
+
+Now you should be able to download the `google-services.json` from Firebase.
+Place this file in your Flutter project under `android/app/google-services.json`.
+
+Next add the `google-services` plugin to your `android/app/build.gradle`:
+
+```groovy
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
+apply plugin: 'com.google.gms.google-services' // <- this line
+```
+
+And finally the classpath needed for the plugin:
+
+```groovy
+dependencies {
+    classpath 'com.android.tools.build:gradle:7.4.2'
+    classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    classpath 'com.google.gms:google-services:4.3.15' // <- this line
+}
+```
+
+#### Authentication with FCM
+
+There are multiple ways to authenticate your backend with the FCM, however, to achieve a single way
+of authentication, regardless of the platform, the JVx.Mobile server uses the token-based
+authentication which is similar to APNS.
+
+##### Create a private key
+
+Head over to the "Service Account" tab in your Firebase Project and click the "Generate new private
+key" button, which should trigger the download of a json file named something
+like `<firebase-project-name>-firebase-adminsdk-xxx.json` and contains your **private key**!
+
+**Note: Save this file securely, as you can only download it once,
+and it's the key to your account!**
+
+Place this file in your backend server.
+
+##### Collect required information
+
+* `androidProjectName`: The Firebase Project Name.
+
+The rest is already in the previously acquired json.
+
+Sources:
+
+* https://firebase.google.com/docs/android/setup
+* https://firebase.google.com/docs/android/troubleshooting-faq#add-plugins-using-buildscript-syntax
+* https://developers.google.com/identity/protocols/oauth2/service-account#jwt-auth
+
+### Setup Apple Push Notification Service (APNS)
+
+#### Content:
+
+* Register key with **APNS** Service
+* Add code to `AppDelegate.swift`
+* Add `Push Notifications` entitlement to your App ID
+* Add `Push Notifications` capability to your profile
+
+#### Authentication with APNS
+
+##### Create a private key
+
+To be able to send notifications we need to authenticate our backend with the APNS.
+First, log into your Apple Developer Account and go
+to https://developer.apple.com/account/resources/authkeys/list.
+
+Create a new key, ideally with a generic name as there can be only one key for the whole account (
+not specific to your app), and select "Apple Push Notifications service (APNs)" under Services.
+
+Click "Continue" then "Register" to download your private key and place it in your backend server.
+
+**Note: Save this file securely, as you can only download it once,
+and it's the key to your account!**
+
+##### Collect required information
+
+Additionally, to the private key file, you are required to supply the Key ID and your Team ID.
+Both are viewable in the Account Portal at all times.
+
+* `appleTeamId`: The **Team ID** can be seen on the top right where your logged in account is
+  viewable, it's usually a 10-digit alphanumeric identifier.
+* `appleKeyId`: The **Key ID** can be seen on the details page of the previously created key.
+
+#### Configure your app
+
+To enable local notifications, open your `AppDelegate.swift` and insert the following code in
+the `application` func:
+
+```swift
+if #available(iOS 10.0, *) {
+  UNUserNotificationCenter.current().delegate = self as UNUserNotificationCenterDelegate
+}
+```
+
+#### Configure your App ID
+
+Go to https://developer.apple.com/account/resources/identifiers/list and select your chosen
+identifier. Then enable the `Push Notifications` Capability and click "Save".
+
+#### Configure your provisioning profile
+
+Lastly, you need to configure your provisioning profile, this can be either done online in your
+developer account or locally in Xcode, depending on your setup.
+
+In Xcode select an appropriate **Target**, click **+ Capability** and select `Push Notifications`.
+
+##### Background Modes
+
+Enabling Background Modes is not required in our case, as we only send push notifications.
+This could be used to send data-only notifications while your app is in the background.
+
+Sources:
+
+* https://firebase.flutter.dev/docs/messaging/apple-integration
