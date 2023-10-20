@@ -27,6 +27,8 @@ ref).
 
 To start the app, simply replace the `runApp` call in the void main to `FlutterUI.start(FlutterUI(...))`
 
+[Example Project](https://github.com/sibvisions/flutter_jvx.example/blob/main/lib/main.dart)
+
 Example:
 ```
 void main() {
@@ -49,7 +51,6 @@ void main() {
     ),
   );
 }
-
 ```
 
 ### Native splash
