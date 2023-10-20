@@ -23,6 +23,35 @@ flutter_jvx:
 With `pub upgrade` you can retrieve the latest commit from the selected ref (main is the default
 ref).
 
+### Start the app
+
+To start the app, simply replace the `runApp` call in the void main to `FlutterUI.start(FlutterUI(...))`
+
+Example:
+```
+void main() {
+  FlutterUI.start(
+    FlutterUI(
+      splashBuilder: (context, snapshot) => JVxSplash(
+        snapshot: snapshot,
+        showAppName: false,
+        logo: Image.asset("assets/example_logo.png", width: 212),
+        branding: Image.asset("assets/example_branding.png", width: 200),
+        background: SvgPicture.asset(
+          "assets/Bg.svg",
+          fit: BoxFit.fill,
+        ),
+      ),
+      backgroundBuilder: (context) => SvgPicture.asset(
+        "assets/Bg.svg",
+        fit: BoxFit.fill,
+      ),
+    ),
+  );
+}
+
+```
+
 ### Native splash
 
 Generate/update native splash
