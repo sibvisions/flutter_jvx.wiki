@@ -27,6 +27,8 @@ ref).
 
 To start the app, simply replace the `runApp` call in the void main to `FlutterUI.start(FlutterUI(...))`
 
+For more information regarding the configuration of the application, see [here.](https://github.com/sibvisions/flutter_jvx/wiki/Configuration)
+
 [Example Project](https://github.com/sibvisions/flutter_jvx.example/blob/main/lib/main.dart)
 
 Example:
