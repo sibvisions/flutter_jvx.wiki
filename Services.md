@@ -146,32 +146,6 @@ FlutterUI.translate("TEXT");
 FlutterUI.translateLocal("TEXT");
 ```
 
-## Execute a command
-
-```dart
-Future<void> sendCommand(BaseCommand command)
-```
-
-Sends a command using the _[CommandService](#commandservice)_ `sendCommand` but handles possible
-errors by catching errors and passing them on to `IUiService().handleAsyncError()`. The Future
-returned by this method will not fire errors, so `.catchError` will not work. `.then`s will be
-executed. For custom error handling and/or to get notified about the success of a command, it is
-recommended to use the _[CommandService](#commandservice)_.
-
-## Handle Future-Errors
-
-First and foremost, how to handle errors of futures is completely up to the developer. The following
-function just provides a basic dialog for an error and logs them to the server if the app is
-currently in session. This allows client side errors to be provided to the server for potential
-server-side logging.
-
-```dart
-handleAsyncError(Object error, StackTrace stackTrace)
-```
-
-Provides a multiple-purpose error handler for Futures which logs the exception and shows a
-user-friendly dialog.
-
 ## Routing to the menu
 
 ```dart
@@ -210,3 +184,18 @@ Future<void> routeToAppOverview()
 
 Routes the user to the app overview and stops the currently running app (if applicable). Clears the
 routing history!
+
+# CommandService
+
+## Execute a command
+
+[showDialogOnError] If false, an error message dialog will be shown if an error occurs.
+
+```dart
+Future<void> sendCommand(BaseCommand command, {bool showDialogOnError = true})
+```
+
+Sends a command and handles possible errors. The returned boolean of this future will indicate whether or not the command has been successfully executed.
+
+The Future returned by this method will not fire errors, so `.catchError` will not work. `.then`s will always be
+executed.
