@@ -138,18 +138,21 @@ _FilterCondition_ is the more complex type of filter. It is possible to chain mu
 # DataBook
 The DataBook class exposes several static methods that help you manipulate data more easily.
 
-## Property: asyncErrorHandling 
-This property is added to these static methods. Default is `true`. If true, errors are handled and an error dialog is shown. If false, throws the errors directly.
+## Property: showDialogOnError
+This property is added to these static methods. Default is `true`. If true, errors are shown as a dialog to the user. If false, the error will instead just be logged to the console.
+
+## Return bool
+The return bool gives an indication whether the future has completed successfully or not. True that the future completed successfully, false otherwise.
 
 ## Filter the databook
 Either filter or filterCondition must be provided, but never both. None of both resets the filter and "unfilters" the databook. Filters the databook according to the provided filter. 
 
 ```dart
-Future<void> filterRecords({
+Future<bool> filterRecords({
     required String pDataProvider,
     Filter? pFilter,
     FilterCondition? pFilterCondition,
-    bool asyncErrorHandling = true,
+    bool showDialogOnError= true,
   })
 ```
 
@@ -165,11 +168,11 @@ DataBook.filterRecords(pDataProvider: pDataProvider, pFilter: Filter(columnNames
 Selects the first record which fulfills the filter. A column can be optionally selected.
 
 ```dart
-static Future<void> selectRecord({
+static Future<bool> selectRecord({
     required String pDataProvider,
     required Filter pFilter,
     String? pColumn,
-    bool asyncErrorHandling = true,
+    bool showDialogOnError= true,
   })
 ```
 
@@ -183,9 +186,9 @@ DataBook.selectRecord(pDataProvider: pDataProvider, pFilter: Filter(columnNames:
 To deselect any record, `.deselectRecord` is to be used.
 
 ```dart
-static Future<void> deselectRecord({
+static Future<bool> deselectRecord({
     required String pDataProvider,
-    bool asyncErrorHandling = true,
+    bool showDialogOnError= true,
   })
 ```
 
@@ -194,12 +197,12 @@ Deletes the first record which fulfills the provided filter.
 If no filter is provided, the currently selected record will be deleted.
 
 ```dart
-Future<void> deleteRecord({
+Future<bool> deleteRecord({
     required String pDataProvider,
     Filter? pFilter,
     FilterCondition? pFilterCondition,
     int? pRowIndex,
-    bool asyncErrorHandling = true,
+    bool showDialogOnError= true,
   }) 
 ```
 
@@ -212,9 +215,9 @@ DataBook.deleteRecord(pDataProvider: pDataProvider, pFilter: Filter(columnNames:
 Inserts a record to the data.
 
 ```dart
-Future<void> insertRecord({
+Future<bool> insertRecord({
     required String pDataProvider,
-    bool asyncErrorHandling = true,
+    bool showDialogOnError= true,
   })
 ```
 ## Update a record
@@ -224,12 +227,12 @@ If no filter is provided, the currently selected record will be updated instead.
 The values and columns must be in the same order.
 
 ```dart
-static Future<void> updateRecord({
+static Future<bool> updateRecord({
     required String pDataProvider,
     required List<String> pColumnNames,
     required List<dynamic> pValues,
     Filter? pFilter,
-    bool asyncErrorHandling = true,
+    bool showDialogOnError= true,
   })
 ```
 
