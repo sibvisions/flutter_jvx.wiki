@@ -6,10 +6,10 @@ singleton instance of the service.
 
 **Example**
 
-How to send a command with the UiService
+How to send a command with the CommandService
 
 ```dart
-IUiService().sendCommand(BaseCommand());
+ICommandService().sendCommand(BaseCommand());
 ```
 
 # ConfigService
@@ -210,11 +210,3 @@ Future<void> routeToAppOverview()
 
 Routes the user to the app overview and stops the currently running app (if applicable). Clears the
 routing history!
-
-# CommandService
-
-## Send commands without implicit error handling
-
-Processes the incoming command by executing its processor and all follow-up commands.
-Unlike `sendCommand` of the _UiService_, this does not handle the errors, nor will the dialog open
-for errors. They will be thrown normally and must be handled.
