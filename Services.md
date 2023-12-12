@@ -190,12 +190,37 @@ routing history!
 ## Execute a command
 
 [showDialogOnError] If false, an error message dialog will be shown if an error occurs.
+[delayUILocking] If true, will delay the ui lock until the loading bar is shown. Overrides command specific settings if set.
+[showLoading] If true, will show the loading bar. Overrides command specific settings if set.
 
 ```dart
-Future<void> sendCommand(BaseCommand command, {bool showDialogOnError = true})
+  Future<bool> sendCommand(
+    BaseCommand command, {
+    bool showDialogOnError = true,
+    bool? delayUILocking,
+    bool? showLoading,
+  });
 ```
 
 Sends a command and handles possible errors. The returned boolean of this future will indicate whether or not the command has been successfully executed.
 
 The Future returned by this method will not fire errors, so `.catchError` will not work. `.then`s will always be
 executed.
+
+
+## Execute multiple chained commands
+
+[showDialogOnError] If false, an error message dialog will be shown if an error occurs.
+[abortOnFirstError] If true, will abort processing on the first error, otherwise the other commands will still be executed, even if an error has occurred.
+[delayUILocking] If true, will delay the ui lock until the loading bar is shown. Overrides command specific settings if set. But only for the first command.
+[showLoading] If true, will show the loading bar. Overrides command specific settings if set. But only for the first command.
+  
+```dart
+  Future<bool> sendCommands(
+    List<BaseCommand> commands, {
+    bool showDialogOnError = true,
+    bool abortOnFirstError = true,
+    bool? delayUILocking,
+    bool? showLoading,
+  });
+```
