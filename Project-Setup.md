@@ -66,7 +66,7 @@ flutter pub run flutter_native_splash:create
 
 ## Release a new version of Flutter JVx
 
-### Update all local tags
+### Update all local tags to the github tags
 
    ```sh
    git fetch --tags --prune-tags --force
