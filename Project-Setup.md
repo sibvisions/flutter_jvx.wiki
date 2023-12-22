@@ -68,9 +68,9 @@ flutter pub run flutter_native_splash:create
 
 ### Branch management
 
-The main branches serves as the current and newest state of flutter_jvx. If a version is deemed ready to be released, a branch will be created from the main branch, with the overarching version number. 2.*, 3.*, 4.* version all get their own branch. 2.7, 2.8, 2.9, 3.0,.. Every minor version will then be tagged with their corresponding commit in the branch. v3.0.1 is a tag on a commit in the 3.0 branch. 
+The main branches serves as the current and newest state of flutter_jvx. If a version is deemed ready to be released, a branch will be created from the main branch, with the overarching version number as its name. 2.*, 3.*, 4.* versions all get their own branch. 2.7, 2.8, 2.9, 3.0,.. Every minor version will then be tagged with their corresponding commit in the branch. v3.0.1 is a tag on a commit in the 3.0 branch. 
 
-Bugfixes that are relevant for the main branch and a version branch should be checked into the main and cherry picked into the version branch. Tags must be deleted and recreated onto the new commit in the version branch. See [Preparation](https://github.com/sibvisions/flutter_jvx/wiki/Project-Setup/Preparation)
+Bugfixes that are relevant for the main branch and a version branch should be checked into the main and cherry picked into the version branch. Tags must be deleted and recreated onto the new commit in the version branch. See [Preparation](https://github.com/sibvisions/flutter_jvx/wiki/Project-Setup#preparation)
 
 ### Update all local tags to the github tags
 
