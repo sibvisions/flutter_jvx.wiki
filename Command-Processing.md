@@ -1,4 +1,4 @@
-The path or a command.
+The path of a command.
 
 <pre>
 COMMAND Service
