@@ -1,9 +1,9 @@
 The path or a command.
 
-`
+<pre>
 COMMAND Service
   |-> COMMAND Processor
-        |-> <processor>
+        |-> &lt;processor&gt;
               .
               .
               . . . . API Service
@@ -11,6 +11,6 @@ COMMAND Service
                       repository (online or offline)
                         |-> sendRequest
                               |
-                            <controller>
+                            &lt;controller&gt;
                               |-> processResponse
-`
+</pre>
