@@ -87,7 +87,7 @@ Sources:
 
 ### Setup Apple Push Notification Service (APNS) (= Push for Apple/iOS Devices)
 
-#### Content:
+#### Short:
 
 * Register key with **APNS** Service
 * Add code to `AppDelegate.swift`
