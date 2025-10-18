@@ -33,26 +33,30 @@ _Hint: Flutter apps often still use the `buildscript` syntax._
 Now you should be able to download the `google-services.json` from Firebase.
 Place this file in your Flutter project under `android/app/google-services.json`.
 
-Next add the `google-services` plugin to your `android/app/build.gradle`:
+Next add the `google-services` plugin to your `android/settings.gradle`
 
 ```groovy
-apply plugin: 'com.android.application'
-apply plugin: 'kotlin-android'
-apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
-apply plugin: 'com.google.gms.google-services' // <- this line
+id "dev.flutter.flutter-plugin-loader" version "1.0.0"
+id "com.android.application" version "8.7.0" apply false
+id "org.jetbrains.kotlin.android" version "2.1.0" apply false
+
+id "com.google.gms.google-services" version "4.4.2" apply false.   //<- this line
 ```
 
-And finally the classpath needed for the plugin:
+and to `android/app/build.gradle`:
 
 ```groovy
-dependencies {
-    classpath 'com.android.tools.build:gradle:7.4.2'
-    classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-    classpath 'com.google.gms:google-services:4.3.15' // <- this line
-}
+id "com.android.application"
+id "kotlin-android"
+id "dev.flutter.flutter-gradle-plugin"
+
+//not working without google-services.json
+id "com.google.gms.google-services"    //<- this line
 ```
 
 #### Authentication with FCM
+
+_**Only required if you want to notify devices from your backend**_
 
 There are multiple ways to authenticate your backend with the FCM, however, to achieve a single way
 of authentication, regardless of the platform, the JVx.Mobile server uses the token-based
