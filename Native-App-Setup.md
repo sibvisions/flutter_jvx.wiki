@@ -2,7 +2,7 @@
 
 ## Add Push Notifications
 
-We use https://pub.dev/packages/push for the native push support.
+We use https://pub.dev/packages/push for the native push support. Please check the full readme and especially Installation chapter. It contains useful information which can help you to avoid problems.
 
 ### Setup Firebase Cloud Messaging (FCM)
 
