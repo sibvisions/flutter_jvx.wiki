@@ -89,35 +89,10 @@ Sources:
 
 #### Short:
 
-* Register key with **APNS** Service
 * Add code to `AppDelegate.swift`
 * Add `Push Notifications` entitlement to your App ID
 * Add `Push Notifications` capability to your profile
-
-#### Authentication with APNS
-
-##### Create a private key
-
-To be able to send notifications we need to authenticate our backend with the APNS.
-First, log into your Apple Developer Account and go
-to https://developer.apple.com/account/resources/authkeys/list.
-
-Create a new key, ideally with a generic name as there can be only one key for the whole account (
-not specific to your app), and select "Apple Push Notifications service (APNs)" under Services.
-
-Click "Continue" then "Register" to download your private key and place it in your backend server.
-
-**Note: Save this file securely, as you can only download it once,
-and it's the key to your account!**
-
-##### Collect required information
-
-Additionally, to the private key file, you are required to supply the Key ID and your Team ID.
-Both are viewable in the Account Portal at all times.
-
-* `appleTeamId`: The **Team ID** can be seen on the top right where your logged in account is
-  viewable, it's usually a 10-digit alphanumeric identifier.
-* `appleKeyId`: The **Key ID** can be seen on the details page of the previously created key.
+* Register key with **APNS** Service
 
 #### Configure your app
 
@@ -150,3 +125,28 @@ This could be used to send data-only notifications while your app is in the back
 Sources:
 
 * https://firebase.flutter.dev/docs/messaging/apple-integration
+
+#### Authentication with APNS
+
+##### Create a private key
+
+To be able to send notifications we need to authenticate our backend with the APNS.
+First, log into your Apple Developer Account and go
+to https://developer.apple.com/account/resources/authkeys/list.
+
+Create a new key, ideally with a generic name as there can be only one key for the whole account (
+not specific to your app), and select "Apple Push Notifications service (APNs)" under Services.
+
+Click "Continue" then "Register" to download your private key and place it in your backend server.
+
+**Note: Save this file securely, as you can only download it once,
+and it's the key to your account!**
+
+##### Collect required information
+
+Additionally, to the private key file, you are required to supply the Key ID and your Team ID.
+Both are viewable in the Account Portal at all times.
+
+* `appleTeamId`: The **Team ID** can be seen on the top right where your logged in account is
+  viewable, it's usually a 10-digit alphanumeric identifier.
+* `appleKeyId`: The **Key ID** can be seen on the details page of the previously created key.
