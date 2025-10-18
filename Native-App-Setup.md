@@ -92,7 +92,7 @@ Sources:
 * Add code to `AppDelegate.swift`
 * Add `Push Notifications` entitlement to your App ID
 * Add `Push Notifications` capability to your profile
-* Register key with **APNS** Service
+* Register key with **APNS** Service (optional)
 
 #### Configure your app
 
@@ -122,11 +122,9 @@ In Xcode select an appropriate **Target**, click **+ Capability** and select `Pu
 Enabling Background Modes is not required in our case, as we only send push notifications.
 This could be used to send data-only notifications while your app is in the background.
 
-Sources:
-
-* https://firebase.flutter.dev/docs/messaging/apple-integration
-
 #### Authentication with APNS
+
+_**Only required if you want to notify devices from your backend**_
 
 ##### Create a private key
 
@@ -150,3 +148,7 @@ Both are viewable in the Account Portal at all times.
 * `appleTeamId`: The **Team ID** can be seen on the top right where your logged in account is
   viewable, it's usually a 10-digit alphanumeric identifier.
 * `appleKeyId`: The **Key ID** can be seen on the details page of the previously created key.
+
+Sources:
+
+* https://firebase.flutter.dev/docs/messaging/apple-integration
