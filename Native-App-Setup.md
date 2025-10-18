@@ -10,8 +10,8 @@ We use https://pub.dev/packages/push for the native push support.
 
 * Create Firebase Project and add app to it
 * Download `google-services.json` and put into APK
-* Add Gradle Plugin `com.google.gms.google-services` and classpath
-* Retrieve private key to sign JWT
+* Add Gradle Plugin `com.google.gms.google-services`
+* Retrieve private key to sign JWT (optional)
 
 #### Create Firebase Project
 
