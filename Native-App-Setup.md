@@ -4,7 +4,7 @@
 
 We use https://pub.dev/packages/push for the native push support. Please check the full readme and especially Installation chapter. It contains useful information which can help you to avoid problems.
 
-### Setup Firebase Cloud Messaging (FCM)
+### Setup Firebase Cloud Messaging (FCM) (= Push for Android Devices)
 
 #### Short:
 
@@ -85,7 +85,7 @@ Sources:
 * https://firebase.google.com/docs/android/troubleshooting-faq#add-plugins-using-buildscript-syntax
 * https://developers.google.com/identity/protocols/oauth2/service-account#jwt-auth
 
-### Setup Apple Push Notification Service (APNS)
+### Setup Apple Push Notification Service (APNS) (= Push for Apple/iOS Devices)
 
 #### Content:
 
