@@ -2,7 +2,7 @@
 
 ## Add Push Notifications
 
-We use https://pub.dev/packages/push for the native push support. Please check the full readme and especially Installation chapter. It contains useful information which can help you to avoid problems.
+We use [[Push|https://pub.dev/packages/push]] for the native push support. Please check the full readme and especially Installation chapter. It contains useful information which can help you to avoid problems.
 
 ### Setup Firebase Cloud Messaging (FCM) (= Push for Android Devices)
 
@@ -17,7 +17,7 @@ We use https://pub.dev/packages/push for the native push support. Please check t
 
 _Note: Google Analytics are not required for Push Notifications!_
 
-Go to https://console.firebase.google.com/ and create a new project, ideally with a similar
+Go to [[Firebase|https://console.firebase.google.com/]] and create a new project, ideally with a similar
 identifier as your app.
 However, note that a single Firebase Project can contain more than one app!
 
@@ -107,8 +107,7 @@ if #available(iOS 10.0, *) {
 
 #### Configure your App ID
 
-Go to https://developer.apple.com/account/resources/identifiers/list and select your chosen
-identifier. Then enable the `Push Notifications` Capability and click "Save".
+Go to your apple developer account and choose  your [[Identifiers|https://developer.apple.com/account/resources/identifiers/list]] and select. Then enable the `Push Notifications` Capability and click "Save" (Broadcast option is not required).
 
 #### Configure your provisioning profile
 
@@ -152,3 +151,26 @@ Both are viewable in the Account Portal at all times.
 Sources:
 
 * https://firebase.flutter.dev/docs/messaging/apple-integration
+
+## Testing
+
+Online tools are available for both Android and iOS. You don't need to write any code to test—just use the tools.
+
+### Firebase Console
+
+Go to your project/app in Firebase: [[Firebase|https://console.firebase.google.com/]]
+
+Go to Run >> Messaging. You can find the menu on the left. There are other options like: Develop, Analytics, AI
+The Messaging tool looks like documentation only, but simply create a **campaign**. The campaign itself is not relevant but it has a blue Test button. So, simply enter a Campaign title and text. To configure optional push parameters, continue to the last step and enter your parameters. To send a push message, go back to the first step, press Test button, enter your token and press Test button. 
+
+Save the campaign as draft for later use, but don't publish the campaign because it's only for push tests.
+
+That's it.
+
+Example parameters:
+
+`appName : demo`
+`screen : LazyLoading`
+`data_username : user_11`
+
+Will start the demo application, open Lazy Loading screen and select user_11 record.
