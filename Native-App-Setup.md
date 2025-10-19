@@ -154,14 +154,14 @@ Sources:
 
 ## Testing
 
-Online tools are available for both Android and iOS. You don't need to write any code to test—just use the tools.
+Online tools are available for both Android and iOS. You don't need to write any code to test—just use the tools. However, in all cases, you’ll need your device token. You can find it in the log output of your application or in the debug view. The token is printed during debugging and also sent to your backend. If you don’t have access to the logs, you can retrieve it directly from your backend system.
 
-### Firebase Console
+### Android
 
 Go to your project/app in Firebase: [[Firebase|https://console.firebase.google.com/]]
 
 Go to Run >> Messaging. You can find the menu on the left. There are other options like: Develop, Analytics, AI
-The Messaging tool looks like documentation only, but simply create a **campaign**. The campaign itself is not relevant but it has a blue Test button. So, simply enter a Campaign title and text. To configure optional push parameters, continue to the last step and enter your parameters. To send a push message, go back to the first step, press Test button, enter your token and press Test button. 
+The Messaging tool looks like documentation only, but simply create a **campaign**. The campaign itself is not relevant but it has a blue Test button. So, simply enter a Campaign title and text. To configure optional push parameters, continue to the last step and enter your parameters. To send a push message, go back to the first step, press Test button, enter your `token` and press Test button. 
 
 Save the campaign as draft for later use, but don't publish the campaign because it's only for push tests.
 
@@ -169,8 +169,33 @@ That's it.
 
 Example parameters:
 
-`appName : demo`
-`screen : LazyLoading`
-`data_username : user_11`
+```
+appName : demo
+screen : LazyLoading
+data_username : user_11
+```
 
 Will start the demo application, open Lazy Loading screen and select user_11 record.
+
+### iOS
+
+Go to push notifications in your [[Developer account|https://icloud.developer.apple.com/dashboard/notifications/]].
+
+Be sure that the right team is selected (personal or company). If you don't see any applications, choose another team via user-menu in the top right.
+
+Choose the right application id from the combobox top left and Go to **Send** tab. Create a new notification and just enter a name, use Development environment, send notification to device with your `token`. An alert is the right choice and add custom parameters to existing payload. Be sure that your parameters are top level, e.g.
+
+```json
+{
+  "aps": {
+    "alert": {
+      "title": "title",
+      "subtitle": "subtitle",
+      "body": "body"
+    }
+  },
+  "appName": "demo",
+  "screen": "LazyLoading",
+  "data_username": "user_11"
+}
+```
